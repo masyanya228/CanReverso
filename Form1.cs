@@ -16,6 +16,7 @@ namespace CanAnalizer
         public BitStates BitStatesInfo = new BitStates();
 
         private readonly BindingSource _gridBinding = new();
+        private readonly BindingSource _paramDefBinding = new();
 
         private SerialPort? _serialPort;
         private readonly DataBag _dataBag = new();
@@ -98,6 +99,8 @@ namespace CanAnalizer
             ParameterDefinitions = DBExtentions.ReadFromFile<List<ParameterDefinition>>();
             BitStatesInfo = DBExtentions.ReadFromFile<BitStates>("BitStates.json");
             Text += " " + ParameterDefinitions.Where(x => !x.IsInvestigation).Sum(x => x.BitLength) * 100 / BitStatesInfo.Changed.Count + "%";
+
+            SetupParamDefGrid();
             //var filtered = CsvTraceParser.LoadAndDeduplicate(@"C:\Users\marse\Downloads\SavvyCAN_CIBuild\SavvyCAN-Windows_x64\stableLog_RoadToChilling.csv");
             //CsvTraceParser.WriteToFile(@"logs\trace_dedup.txt", filtered);
 
@@ -330,6 +333,8 @@ namespace CanAnalizer
                 .ToList();
 
             _gridBinding.DataSource = rows;
+
+            RefreshParamDefGrid();
         }
 
         // ===================== Управление сессией анализа =====================
@@ -541,6 +546,99 @@ namespace CanAnalizer
                 BitStateAnalyzer.Merge(BitStatesInfo, res).SaveToFile("BitStates.json");
                 BitStates check = new BitStates();
                 check=DBExtentions.ReadFromFile<BitStates>("BitStates.json");
+            }
+        }
+
+
+        private const string BitLengthColumnName = "BitRange";
+        private void SetupParamDefGrid()
+        {
+            _ParamDefGrid.AutoGenerateColumns = false;
+            _ParamDefGrid.Columns.Clear();
+            _ParamDefGrid.AllowUserToAddRows = false;
+            _ParamDefGrid.AllowUserToDeleteRows = false;
+            _ParamDefGrid.RowHeadersVisible = false;
+            _ParamDefGrid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+
+            _ParamDefGrid.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "NameColumn",
+                HeaderText = "Название",
+                DataPropertyName = nameof(ParameterDefinition.Name),
+                ReadOnly = true
+            });
+
+            _ParamDefGrid.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "StateColumn",
+                HeaderText = "Состояние",
+                DataPropertyName = nameof(ParameterDefinition.State),
+                ReadOnly = true
+            });
+
+            _ParamDefGrid.Columns.Add(new DataGridViewCheckBoxColumn
+            {
+                Name = "IsInvestigationColumn",
+                HeaderText = "В работе",
+                DataPropertyName = nameof(ParameterDefinition.IsInvestigation),
+                ReadOnly = false
+            });
+
+            _ParamDefGrid.Columns.Add(new DataGridViewCheckBoxColumn
+            {
+                Name = "IsHideColumn",
+                HeaderText = "Скрыт",
+                DataPropertyName = nameof(ParameterDefinition.IsHide),
+                ReadOnly = false
+            });
+
+            _ParamDefGrid.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "IdKeyColumn",
+                HeaderText = "ID",
+                DataPropertyName = nameof(ParameterDefinition.IdKey),
+                ReadOnly = true
+            });
+
+            _ParamDefGrid.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "BitFromColumn",
+                HeaderText = "Бит",
+                DataPropertyName = nameof(ParameterDefinition.BitFrom),
+                ReadOnly = true
+            });
+
+            _ParamDefGrid.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = BitLengthColumnName,
+                HeaderText = "Длина (диапазон)",
+                ReadOnly = true
+            });
+
+            // Чекбоксы по умолчанию коммитят значение в объект только когда фокус
+            // покидает ячейку. Чтобы IsInvestigation/IsHide обновлялись сразу по клику,
+            // принудительно завершаем редактирование ячейки в момент её изменения.
+            _ParamDefGrid.CurrentCellDirtyStateChanged += (_, _) =>
+            {
+                if (_ParamDefGrid.CurrentCell is DataGridViewCheckBoxCell && _ParamDefGrid.IsCurrentCellDirty)
+                    _ParamDefGrid.CommitEdit(DataGridViewDataErrorContexts.Commit);
+            };
+
+            _ParamDefGrid.DataSource = _paramDefBinding;
+            _paramDefBinding.DataSource = ParameterDefinitions;
+        }
+
+        private void RefreshParamDefGrid()
+        {
+            _paramDefBinding.ResetBindings(false);
+
+            foreach (DataGridViewRow row in _ParamDefGrid.Rows)
+            {
+                if (row.DataBoundItem is not ParameterDefinition pd) continue;
+
+                row.Cells[BitLengthColumnName].Value = pd.Kind == ParameterKind.Numeric
+                    ? $"{pd.BitLength} ({pd.BitFrom}-{pd.BitTo})"
+                    : "";
             }
         }
     }

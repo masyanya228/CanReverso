@@ -36,11 +36,17 @@ partial class Form1
         _splitContainer = new SplitContainer();
         _grid = new DataGridView();
         _resultsBox = new TextBox();
+        menuStrip1 = new MenuStrip();
+        всеToolStripMenuItem = new ToolStripMenuItem();
+        наблюдениеToolStripMenuItem = new ToolStripMenuItem();
+        пересмотрToolStripMenuItem = new ToolStripMenuItem();
+        неизвестныеToolStripMenuItem = new ToolStripMenuItem();
         _refreshTimer = new System.Windows.Forms.Timer(components);
         _lockTimer = new System.Windows.Forms.Timer(components);
         progressBar1 = new ProgressBar();
         panel1 = new Panel();
-        _sessionPanel = new FlowLayoutPanel();
+        splitContainer1 = new SplitContainer();
+        _ParamDefGrid = new DataGridView();
         _menuStrip.SuspendLayout();
         _topPanel.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)_splitContainer).BeginInit();
@@ -48,8 +54,13 @@ partial class Form1
         _splitContainer.Panel2.SuspendLayout();
         _splitContainer.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)_grid).BeginInit();
+        menuStrip1.SuspendLayout();
         panel1.SuspendLayout();
-        _sessionPanel.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
+        splitContainer1.Panel1.SuspendLayout();
+        splitContainer1.Panel2.SuspendLayout();
+        splitContainer1.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)_ParamDefGrid).BeginInit();
         SuspendLayout();
         // 
         // _menuStrip
@@ -58,7 +69,7 @@ partial class Form1
         _menuStrip.Items.AddRange(new ToolStripItem[] { _toolsMenu, статическийАнализToolStripMenuItem });
         _menuStrip.Location = new Point(0, 0);
         _menuStrip.Name = "_menuStrip";
-        _menuStrip.Size = new Size(1100, 28);
+        _menuStrip.Size = new Size(1100, 24);
         _menuStrip.TabIndex = 0;
         _menuStrip.Text = "menuStrip";
         // 
@@ -66,27 +77,27 @@ partial class Form1
         // 
         _toolsMenu.DropDownItems.AddRange(new ToolStripItem[] { _addParamItem, _loadCsvItem, _stopCsvItem });
         _toolsMenu.Name = "_toolsMenu";
-        _toolsMenu.Size = new Size(117, 24);
+        _toolsMenu.Size = new Size(95, 20);
         _toolsMenu.Text = "Инструменты";
         // 
         // _addParamItem
         // 
         _addParamItem.Name = "_addParamItem";
-        _addParamItem.Size = new Size(347, 26);
+        _addParamItem.Size = new Size(278, 22);
         _addParamItem.Text = "Добавить расшифровку параметра...";
         _addParamItem.Click += AddParamItem_Click;
         // 
         // _loadCsvItem
         // 
         _loadCsvItem.Name = "_loadCsvItem";
-        _loadCsvItem.Size = new Size(347, 26);
+        _loadCsvItem.Size = new Size(278, 22);
         _loadCsvItem.Text = "Загрузить CSV (эмуляция онлайн)...";
         _loadCsvItem.Click += LoadCsvItem_Click;
         // 
         // _stopCsvItem
         // 
         _stopCsvItem.Name = "_stopCsvItem";
-        _stopCsvItem.Size = new Size(347, 26);
+        _stopCsvItem.Size = new Size(278, 22);
         _stopCsvItem.Text = "Остановить проигрывание";
         _stopCsvItem.Click += StopCsvItem_Click;
         // 
@@ -94,13 +105,13 @@ partial class Form1
         // 
         статическийАнализToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { подсчитатьМетрикиToolStripMenuItem });
         статическийАнализToolStripMenuItem.Name = "статическийАнализToolStripMenuItem";
-        статическийАнализToolStripMenuItem.Size = new Size(162, 24);
+        статическийАнализToolStripMenuItem.Size = new Size(130, 20);
         статическийАнализToolStripMenuItem.Text = "Статический анализ";
         // 
         // подсчитатьМетрикиToolStripMenuItem
         // 
         подсчитатьМетрикиToolStripMenuItem.Name = "подсчитатьМетрикиToolStripMenuItem";
-        подсчитатьМетрикиToolStripMenuItem.Size = new Size(235, 26);
+        подсчитатьМетрикиToolStripMenuItem.Size = new Size(188, 22);
         подсчитатьМетрикиToolStripMenuItem.Text = "Подсчитать метрики";
         подсчитатьМетрикиToolStripMenuItem.Click += подсчитатьМетрикиToolStripMenuItem_Click;
         // 
@@ -110,18 +121,17 @@ partial class Form1
         _topPanel.Controls.Add(_refreshBtn);
         _topPanel.Controls.Add(_connectBtn);
         _topPanel.Controls.Add(_statusLabel);
-        _topPanel.Dock = DockStyle.Top;
-        _topPanel.Location = new Point(0, 28);
+        _topPanel.Location = new Point(0, 27);
         _topPanel.Name = "_topPanel";
         _topPanel.Padding = new Padding(5);
-        _topPanel.Size = new Size(1100, 40);
+        _topPanel.Size = new Size(677, 43);
         _topPanel.TabIndex = 1;
         // 
         // _portCombo
         // 
         _portCombo.Location = new Point(8, 8);
         _portCombo.Name = "_portCombo";
-        _portCombo.Size = new Size(150, 28);
+        _portCombo.Size = new Size(150, 23);
         _portCombo.TabIndex = 0;
         // 
         // _refreshBtn
@@ -149,7 +159,7 @@ partial class Form1
         _statusLabel.AutoSize = true;
         _statusLabel.Location = new Point(417, 5);
         _statusLabel.Name = "_statusLabel";
-        _statusLabel.Size = new Size(119, 20);
+        _statusLabel.Size = new Size(95, 15);
         _statusLabel.TabIndex = 3;
         _statusLabel.Text = "Не подключено";
         // 
@@ -199,16 +209,16 @@ partial class Form1
         // _sessionStatusLabel
         // 
         _sessionStatusLabel.AutoSize = true;
-        _sessionStatusLabel.Location = new Point(435, 0);
+        _sessionStatusLabel.Location = new Point(435, 2);
         _sessionStatusLabel.Name = "_sessionStatusLabel";
-        _sessionStatusLabel.Size = new Size(150, 20);
+        _sessionStatusLabel.Size = new Size(119, 15);
         _sessionStatusLabel.TabIndex = 4;
         _sessionStatusLabel.Text = "Сессия не запущена";
         // 
         // _splitContainer
         // 
         _splitContainer.Dock = DockStyle.Fill;
-        _splitContainer.Location = new Point(0, 136);
+        _splitContainer.Location = new Point(0, 0);
         _splitContainer.Name = "_splitContainer";
         _splitContainer.Orientation = Orientation.Horizontal;
         // 
@@ -219,24 +229,26 @@ partial class Form1
         // _splitContainer.Panel2
         // 
         _splitContainer.Panel2.Controls.Add(_resultsBox);
-        _splitContainer.Size = new Size(1100, 564);
-        _splitContainer.SplitterDistance = 330;
+        _splitContainer.Panel2.Controls.Add(menuStrip1);
+        _splitContainer.Size = new Size(745, 544);
+        _splitContainer.SplitterDistance = 326;
+        _splitContainer.SplitterWidth = 10;
         _splitContainer.TabIndex = 3;
         // 
         // _grid
         // 
         _grid.AllowUserToAddRows = false;
         _grid.AllowUserToDeleteRows = false;
-        _grid.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
         _grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
         _grid.ColumnHeadersHeight = 29;
+        _grid.Dock = DockStyle.Fill;
         _grid.Location = new Point(0, 0);
         _grid.Name = "_grid";
         _grid.ReadOnly = true;
         _grid.RowHeadersVisible = false;
         _grid.RowHeadersWidth = 51;
         _grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-        _grid.Size = new Size(721, 290);
+        _grid.Size = new Size(745, 326);
         _grid.TabIndex = 0;
         _grid.CellMouseDoubleClick += _grid_CellMouseDoubleClick;
         // 
@@ -244,13 +256,50 @@ partial class Form1
         // 
         _resultsBox.Dock = DockStyle.Fill;
         _resultsBox.Font = new Font("Consolas", 9F);
-        _resultsBox.Location = new Point(0, 0);
+        _resultsBox.Location = new Point(0, 24);
         _resultsBox.Multiline = true;
         _resultsBox.Name = "_resultsBox";
         _resultsBox.ReadOnly = true;
         _resultsBox.ScrollBars = ScrollBars.Vertical;
-        _resultsBox.Size = new Size(1100, 230);
+        _resultsBox.Size = new Size(745, 184);
         _resultsBox.TabIndex = 0;
+        // 
+        // menuStrip1
+        // 
+        menuStrip1.Items.AddRange(new ToolStripItem[] { всеToolStripMenuItem, наблюдениеToolStripMenuItem, пересмотрToolStripMenuItem, неизвестныеToolStripMenuItem });
+        menuStrip1.Location = new Point(0, 0);
+        menuStrip1.Name = "menuStrip1";
+        menuStrip1.Size = new Size(745, 24);
+        menuStrip1.TabIndex = 1;
+        menuStrip1.Text = "menuStrip1";
+        // 
+        // всеToolStripMenuItem
+        // 
+        всеToolStripMenuItem.Checked = true;
+        всеToolStripMenuItem.CheckState = CheckState.Checked;
+        всеToolStripMenuItem.Name = "всеToolStripMenuItem";
+        всеToolStripMenuItem.Size = new Size(78, 20);
+        всеToolStripMenuItem.Text = "Известные";
+        // 
+        // наблюдениеToolStripMenuItem
+        // 
+        наблюдениеToolStripMenuItem.Name = "наблюдениеToolStripMenuItem";
+        наблюдениеToolStripMenuItem.Size = new Size(90, 20);
+        наблюдениеToolStripMenuItem.Text = "Наблюдение";
+        // 
+        // пересмотрToolStripMenuItem
+        // 
+        пересмотрToolStripMenuItem.Checked = true;
+        пересмотрToolStripMenuItem.CheckState = CheckState.Checked;
+        пересмотрToolStripMenuItem.Name = "пересмотрToolStripMenuItem";
+        пересмотрToolStripMenuItem.Size = new Size(81, 20);
+        пересмотрToolStripMenuItem.Text = "Пересмотр";
+        // 
+        // неизвестныеToolStripMenuItem
+        // 
+        неизвестныеToolStripMenuItem.Name = "неизвестныеToolStripMenuItem";
+        неизвестныеToolStripMenuItem.Size = new Size(91, 20);
+        неизвестныеToolStripMenuItem.Text = "Неизвестные";
         // 
         // _refreshTimer
         // 
@@ -267,7 +316,7 @@ partial class Form1
         progressBar1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
         progressBar1.Location = new Point(435, 22);
         progressBar1.Name = "progressBar1";
-        progressBar1.Size = new Size(642, 29);
+        progressBar1.Size = new Size(239, 29);
         progressBar1.TabIndex = 5;
         // 
         // panel1
@@ -279,26 +328,44 @@ partial class Form1
         panel1.Controls.Add(_markAfterBtn);
         panel1.Controls.Add(_sessionStatusLabel);
         panel1.Controls.Add(_stopSessionBtn);
-        panel1.Location = new Point(8, 8);
+        panel1.Location = new Point(0, 71);
         panel1.Name = "panel1";
-        panel1.Size = new Size(1080, 54);
+        panel1.Size = new Size(677, 54);
         panel1.TabIndex = 1;
         // 
-        // _sessionPanel
+        // splitContainer1
         // 
-        _sessionPanel.Controls.Add(panel1);
-        _sessionPanel.Dock = DockStyle.Top;
-        _sessionPanel.Location = new Point(0, 68);
-        _sessionPanel.Name = "_sessionPanel";
-        _sessionPanel.Padding = new Padding(5);
-        _sessionPanel.Size = new Size(1100, 68);
-        _sessionPanel.TabIndex = 2;
+        splitContainer1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+        splitContainer1.Location = new Point(0, 128);
+        splitContainer1.Name = "splitContainer1";
+        // 
+        // splitContainer1.Panel1
+        // 
+        splitContainer1.Panel1.Controls.Add(_splitContainer);
+        // 
+        // splitContainer1.Panel2
+        // 
+        splitContainer1.Panel2.Controls.Add(_ParamDefGrid);
+        splitContainer1.Size = new Size(1100, 544);
+        splitContainer1.SplitterDistance = 745;
+        splitContainer1.SplitterWidth = 10;
+        splitContainer1.TabIndex = 4;
+        // 
+        // _ParamDefGrid
+        // 
+        _ParamDefGrid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
+        _ParamDefGrid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+        _ParamDefGrid.Dock = DockStyle.Fill;
+        _ParamDefGrid.Location = new Point(0, 0);
+        _ParamDefGrid.Name = "_ParamDefGrid";
+        _ParamDefGrid.Size = new Size(345, 544);
+        _ParamDefGrid.TabIndex = 0;
         // 
         // Form1
         // 
         ClientSize = new Size(1100, 700);
-        Controls.Add(_splitContainer);
-        Controls.Add(_sessionPanel);
+        Controls.Add(splitContainer1);
+        Controls.Add(panel1);
         Controls.Add(_topPanel);
         Controls.Add(_menuStrip);
         MainMenuStrip = _menuStrip;
@@ -316,9 +383,15 @@ partial class Form1
         ((System.ComponentModel.ISupportInitialize)_splitContainer).EndInit();
         _splitContainer.ResumeLayout(false);
         ((System.ComponentModel.ISupportInitialize)_grid).EndInit();
+        menuStrip1.ResumeLayout(false);
+        menuStrip1.PerformLayout();
         panel1.ResumeLayout(false);
         panel1.PerformLayout();
-        _sessionPanel.ResumeLayout(false);
+        splitContainer1.Panel1.ResumeLayout(false);
+        splitContainer1.Panel2.ResumeLayout(false);
+        ((System.ComponentModel.ISupportInitialize)splitContainer1).EndInit();
+        splitContainer1.ResumeLayout(false);
+        ((System.ComponentModel.ISupportInitialize)_ParamDefGrid).EndInit();
         ResumeLayout(false);
         PerformLayout();
     }
@@ -350,5 +423,11 @@ partial class Form1
     private ToolStripMenuItem подсчитатьМетрикиToolStripMenuItem;
     private ProgressBar progressBar1;
     private Panel panel1;
-    private FlowLayoutPanel _sessionPanel;
+    private SplitContainer splitContainer1;
+    private DataGridView _ParamDefGrid;
+    private MenuStrip menuStrip1;
+    private ToolStripMenuItem всеToolStripMenuItem;
+    private ToolStripMenuItem наблюдениеToolStripMenuItem;
+    private ToolStripMenuItem пересмотрToolStripMenuItem;
+    private ToolStripMenuItem неизвестныеToolStripMenuItem;
 }

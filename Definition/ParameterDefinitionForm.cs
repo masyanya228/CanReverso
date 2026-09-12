@@ -98,6 +98,7 @@ public class ParameterDefinitionForm : Form
         _selectedCanId.PayloadUpdated += CanId_PayloadUpdated;
 
         _bitGrid.SetData(canId.LastPayload?.Data ?? new byte[8]);
+        _bitGrid.SetNoticedBits(_selectedCanId.UniqPayloads);
         RefreshUsedBits(key);
     }
 
@@ -108,7 +109,6 @@ public class ParameterDefinitionForm : Form
             .SelectMany(p => Enumerable.Range(p.BitFrom, p.BitTo - p.BitFrom + 1));
 
         _bitGrid.SetUsedBits(usedBits);
-        _bitGrid.SetNoticedBits(_selectedCanId.UniqPayloads);
     }
 
 
@@ -170,25 +170,17 @@ public class ParameterDefinitionForm : Form
         int bitTo = _bitGrid.SelectedTo.Value;
         var kind = _rbFlag.Checked ? ParameterKind.Flag : ParameterKind.Numeric;
 
-        NumericConversion? conversion = null;
         string? unit = null;
 
         if (kind == ParameterKind.Numeric)
         {
             int length = bitTo - bitFrom + 1;
-            conversion = _ConvOrder.SelectedIndex switch
-            {
-                0 => NumericConversion.OneByte,
-                1 => NumericConversion.TwoBytes,
-                2 => NumericConversion.TwoBytesReversed,
-                3 => NumericConversion.UnsignedTwoBytes,
-                _ => NumericConversion.UnsignedTwoBytesReversed,
-            };
             unit = _unitCombo.Text;
         }
 
         Result = new ParameterDefinition
         {
+            Id = Guid.NewGuid(),
             Name = _nameBox.Text.Trim(),
             IdKey = idKey,
             Kind = kind,
@@ -213,6 +205,7 @@ public class ParameterDefinitionForm : Form
         _bitGrid = new BitGridControl();
         _selectionLabel = new Label();
         _numericPanel = new Panel();
+        _ConvSign = new ComboBox();
         _unitCombo = new ComboBox();
         _ConvOrder = new ComboBox();
         _saveBtn = new Button();
@@ -220,7 +213,6 @@ public class ParameterDefinitionForm : Form
         chBInvestigation = new CheckBox();
         _saveAndStay = new Button();
         checkBox1 = new CheckBox();
-        _ConvSign = new ComboBox();
         _numericPanel.SuspendLayout();
         SuspendLayout();
         // 
@@ -229,7 +221,7 @@ public class ParameterDefinitionForm : Form
         _rbFlag.AutoSize = true;
         _rbFlag.Location = new Point(12, 12);
         _rbFlag.Name = "_rbFlag";
-        _rbFlag.Size = new Size(63, 24);
+        _rbFlag.Size = new Size(52, 19);
         _rbFlag.TabIndex = 0;
         _rbFlag.TabStop = true;
         _rbFlag.Text = "Флаг";
@@ -240,7 +232,7 @@ public class ParameterDefinitionForm : Form
         _rbNumeric.AutoSize = true;
         _rbNumeric.Location = new Point(81, 12);
         _rbNumeric.Name = "_rbNumeric";
-        _rbNumeric.Size = new Size(73, 24);
+        _rbNumeric.Size = new Size(60, 19);
         _rbNumeric.TabIndex = 1;
         _rbNumeric.TabStop = true;
         _rbNumeric.Text = "Число";
@@ -250,7 +242,7 @@ public class ParameterDefinitionForm : Form
         // 
         _nameBox.Location = new Point(12, 77);
         _nameBox.Name = "_nameBox";
-        _nameBox.Size = new Size(225, 27);
+        _nameBox.Size = new Size(225, 23);
         _nameBox.TabIndex = 2;
         // 
         // _idCombo
@@ -259,7 +251,7 @@ public class ParameterDefinitionForm : Form
         _idCombo.FormattingEnabled = true;
         _idCombo.Location = new Point(12, 110);
         _idCombo.Name = "_idCombo";
-        _idCombo.Size = new Size(225, 28);
+        _idCombo.Size = new Size(225, 23);
         _idCombo.TabIndex = 3;
         // 
         // _bitGrid
@@ -276,7 +268,7 @@ public class ParameterDefinitionForm : Form
         _selectionLabel.AutoSize = true;
         _selectionLabel.Location = new Point(12, 409);
         _selectionLabel.Name = "_selectionLabel";
-        _selectionLabel.Size = new Size(34, 20);
+        _selectionLabel.Size = new Size(28, 15);
         _selectionLabel.TabIndex = 5;
         _selectionLabel.Text = "hint";
         // 
@@ -290,13 +282,24 @@ public class ParameterDefinitionForm : Form
         _numericPanel.Size = new Size(225, 72);
         _numericPanel.TabIndex = 6;
         // 
+        // _ConvSign
+        // 
+        _ConvSign.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        _ConvSign.DropDownStyle = ComboBoxStyle.DropDownList;
+        _ConvSign.FormattingEnabled = true;
+        _ConvSign.Location = new Point(118, 3);
+        _ConvSign.Name = "_ConvSign";
+        _ConvSign.Size = new Size(104, 23);
+        _ConvSign.TabIndex = 2;
+        _ConvSign.SelectedIndexChanged += _ConvSign_SelectedIndexChanged;
+        // 
         // _unitCombo
         // 
         _unitCombo.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
         _unitCombo.FormattingEnabled = true;
         _unitCombo.Location = new Point(3, 37);
         _unitCombo.Name = "_unitCombo";
-        _unitCombo.Size = new Size(219, 28);
+        _unitCombo.Size = new Size(219, 23);
         _unitCombo.TabIndex = 1;
         // 
         // _ConvOrder
@@ -306,7 +309,7 @@ public class ParameterDefinitionForm : Form
         _ConvOrder.FormattingEnabled = true;
         _ConvOrder.Location = new Point(3, 3);
         _ConvOrder.Name = "_ConvOrder";
-        _ConvOrder.Size = new Size(104, 28);
+        _ConvOrder.Size = new Size(104, 23);
         _ConvOrder.TabIndex = 0;
         _ConvOrder.SelectedIndexChanged += _conversionCombo_SelectedIndexChanged;
         // 
@@ -325,7 +328,7 @@ public class ParameterDefinitionForm : Form
         value.AutoSize = true;
         value.Location = new Point(12, 509);
         value.Name = "value";
-        value.Size = new Size(44, 20);
+        value.Size = new Size(35, 15);
         value.TabIndex = 2;
         value.Text = "value";
         // 
@@ -334,7 +337,7 @@ public class ParameterDefinitionForm : Form
         chBInvestigation.AutoSize = true;
         chBInvestigation.Location = new Point(12, 42);
         chBInvestigation.Name = "chBInvestigation";
-        chBInvestigation.Size = new Size(121, 24);
+        chBInvestigation.Size = new Size(97, 19);
         chBInvestigation.TabIndex = 9;
         chBInvestigation.Text = "Наблюдение";
         chBInvestigation.UseVisualStyleBackColor = true;
@@ -354,21 +357,11 @@ public class ParameterDefinitionForm : Form
         checkBox1.AutoSize = true;
         checkBox1.Location = new Point(139, 42);
         checkBox1.Name = "checkBox1";
-        checkBox1.Size = new Size(106, 24);
+        checkBox1.Size = new Size(85, 19);
         checkBox1.TabIndex = 11;
         checkBox1.Text = "Известные";
         checkBox1.UseVisualStyleBackColor = true;
         checkBox1.CheckedChanged += checkBox1_CheckedChanged;
-        // 
-        // _ConvSign
-        // 
-        _ConvSign.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-        _ConvSign.DropDownStyle = ComboBoxStyle.DropDownList;
-        _ConvSign.FormattingEnabled = true;
-        _ConvSign.Location = new Point(118, 3);
-        _ConvSign.Name = "_ConvSign";
-        _ConvSign.Size = new Size(104, 28);
-        _ConvSign.TabIndex = 2;
         // 
         // ParameterDefinitionForm
         // 
@@ -416,6 +409,11 @@ public class ParameterDefinitionForm : Form
     }
 
     private void _conversionCombo_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        UpdateValue();
+    }
+
+    private void _ConvSign_SelectedIndexChanged(object sender, EventArgs e)
     {
         UpdateValue();
     }
