@@ -1,0 +1,439 @@
+﻿using CanAnalizer.Entities;
+using CanAnalizer.Extentions;
+
+namespace CanAnalizer.UI;
+
+public class ParameterDefinitionForm : Form
+{
+    private readonly DataBag _dataBag;
+    private readonly IList<ParameterDefinition> _existingDefinitions;
+    private CanId? _selectedCanId;
+
+    public ParameterDefinition? Result { get; private set; }
+
+    private RadioButton _rbFlag;
+    private RadioButton _rbNumeric;
+    private TextBox _nameBox;
+    private ComboBox _idCombo;
+    private BitGridControl _bitGrid;
+    private Label _selectionLabel;
+    private Panel _numericPanel;
+    private ComboBox _ConvOrder;
+    private ComboBox _unitCombo;
+    private Button _saveBtn;
+    private Label value;
+    private CheckBox chBInvestigation;
+    private Button _saveAndStay;
+    private CheckBox checkBox1;
+    private ComboBox _ConvSign;
+    private static readonly string[] CommonUnits =
+            ["об/мин", "км/ч", "°", "%", "В", "А", "°C", "кПа", "л", "Н·м"];
+
+    public ParameterDefinitionForm(DataBag dataBag, IList<ParameterDefinition> existingDefinitions, CanId canId = default)
+    {
+        _dataBag = dataBag;
+        _existingDefinitions = existingDefinitions;
+        _selectedCanId = canId;
+        Text = "Добавить расшифровку параметра";
+        Width = 420;
+        Height = 620;
+        FormBorderStyle = FormBorderStyle.FixedDialog;
+        MaximizeBox = false;
+
+        InitializeComponent();
+        BuildBehavior();
+
+        PopulateIdCombo();
+        _ConvOrder.Items.AddRange(Enum.GetNames<NumericConversionOrder>());
+        _ConvOrder.SelectedIndex = 0;
+        _ConvSign.Items.AddRange(Enum.GetNames<NumericConversionSign>());
+        _ConvSign.SelectedIndex = 0;
+        _unitCombo.Items.AddRange(CommonUnits);
+
+        UpdateModeVisibility();
+    }
+
+    private void BuildBehavior()
+    {
+        _rbFlag.CheckedChanged += (_, _) => UpdateModeVisibility();
+        _rbNumeric.CheckedChanged += (_, _) => UpdateModeVisibility();
+
+        _idCombo.SelectedIndexChanged += (_, _) => OnIdSelected();
+
+        _bitGrid.SelectionChanged += (_, _) => UpdateSelectionLabel();
+
+        _saveBtn.Click += (_, _) => OnSave();
+        _saveAndStay.Click += (_, _) => OnSave(true);
+    }
+
+    private void UpdateModeVisibility()
+    {
+        bool isNumeric = _rbNumeric.Checked;
+        _numericPanel.Visible = isNumeric;
+        _bitGrid.SetMode(isNumeric ? BitSelectMode.Range : BitSelectMode.SingleBit);
+        UpdateSelectionLabel();
+    }
+
+    private void PopulateIdCombo()
+    {
+        _idCombo.Items.Clear();
+        foreach (var key in _dataBag.IdsByKey.Keys.OrderBy(k => k))
+            _idCombo.Items.Add(key);
+    }
+
+    private void OnIdSelected()
+    {
+        // Отписываемся от предыдущего ID перед переключением на новый
+        if (_selectedCanId != null)
+            _selectedCanId.PayloadUpdated -= CanId_PayloadUpdated;
+
+        if (_idCombo.SelectedItem is not string key || !_dataBag.IdsByKey.TryGetValue(key, out var canId))
+        {
+            _selectedCanId = null;
+            _bitGrid.SetData(new byte[8]);
+            return;
+        }
+
+        _selectedCanId = canId;
+        _selectedCanId.PayloadUpdated += CanId_PayloadUpdated;
+
+        _bitGrid.SetData(canId.LastPayload?.Data ?? new byte[8]);
+        RefreshUsedBits(key);
+    }
+
+    private void RefreshUsedBits(string idKey)
+    {
+        var usedBits = _existingDefinitions
+            .Where(p => p.IdKey == idKey)
+            .SelectMany(p => Enumerable.Range(p.BitFrom, p.BitTo - p.BitFrom + 1));
+
+        _bitGrid.SetUsedBits(usedBits);
+        _bitGrid.SetNoticedBits(_selectedCanId.UniqPayloads);
+    }
+
+
+    // ВАЖНО: предполагается сигнатура event EventHandler? PayloadUpdated на CanId,
+    // срабатывающая из потока приёма COM-порта - поэтому обязателен Invoke на UI-поток.
+    // Если у вас другая сигнатура события - поправьте эту подписку под неё.
+    private void CanId_PayloadUpdated(object? sender, EventArgs e)
+    {
+        if (InvokeRequired)
+        {
+            BeginInvoke(new Action(() => CanId_PayloadUpdated(sender, e)));
+            return;
+        }
+
+        if (_selectedCanId?.LastPayload != null)
+        {
+            _bitGrid.SetData(_selectedCanId.LastPayload.Data);
+            _bitGrid.SetNoticedBits(_selectedCanId.UniqPayloads);
+        }
+        UpdateValue();
+    }
+
+    private void UpdateSelectionLabel()
+    {
+        if (_bitGrid.SelectedFrom == null)
+        {
+            _selectionLabel.Text = "Бит не выбран";
+            return;
+        }
+
+        _selectionLabel.Text = _bitGrid.SelectedFrom == _bitGrid.SelectedTo
+            ? $"Выбран бит: {_bitGrid.SelectedFrom}"
+            : $"Выбраны биты: {_bitGrid.SelectedFrom}-{_bitGrid.SelectedTo} " +
+              $"(длина {_bitGrid.SelectedTo - _bitGrid.SelectedFrom + 1})";
+        UpdateValue();
+    }
+
+    private void OnSave(bool isContinue = false)
+    {
+        if (string.IsNullOrWhiteSpace(_nameBox.Text) && !chBInvestigation.Checked)
+        {
+            MessageBox.Show("Укажите название параметра.");
+            return;
+        }
+
+        if (_idCombo.SelectedItem is not string idKey)
+        {
+            MessageBox.Show("Выберите ID.");
+            return;
+        }
+
+        if (_bitGrid.SelectedFrom == null || _bitGrid.SelectedTo == null)
+        {
+            MessageBox.Show("Выберите бит(ы) на сетке.");
+            return;
+        }
+
+        int bitFrom = _bitGrid.SelectedFrom.Value;
+        int bitTo = _bitGrid.SelectedTo.Value;
+        var kind = _rbFlag.Checked ? ParameterKind.Flag : ParameterKind.Numeric;
+
+        NumericConversion? conversion = null;
+        string? unit = null;
+
+        if (kind == ParameterKind.Numeric)
+        {
+            int length = bitTo - bitFrom + 1;
+            conversion = _ConvOrder.SelectedIndex switch
+            {
+                0 => NumericConversion.OneByte,
+                1 => NumericConversion.TwoBytes,
+                2 => NumericConversion.TwoBytesReversed,
+                3 => NumericConversion.UnsignedTwoBytes,
+                _ => NumericConversion.UnsignedTwoBytesReversed,
+            };
+            unit = _unitCombo.Text;
+        }
+
+        Result = new ParameterDefinition
+        {
+            Name = _nameBox.Text.Trim(),
+            IdKey = idKey,
+            Kind = kind,
+            BitFrom = bitFrom,
+            BitTo = bitTo,
+            ConversionOrder = kind == ParameterKind.Numeric ? (NumericConversionOrder)_ConvOrder.SelectedIndex : null,
+            ConversionSign = kind == ParameterKind.Numeric ? (NumericConversionSign)_ConvSign.SelectedIndex : null,
+            Unit = unit,
+            IsInvestigation = chBInvestigation.Checked,
+        };
+
+        DialogResult = isContinue ? DialogResult.Continue : DialogResult.OK;
+        Close();
+    }
+
+    private void InitializeComponent()
+    {
+        _rbFlag = new RadioButton();
+        _rbNumeric = new RadioButton();
+        _nameBox = new TextBox();
+        _idCombo = new ComboBox();
+        _bitGrid = new BitGridControl();
+        _selectionLabel = new Label();
+        _numericPanel = new Panel();
+        _unitCombo = new ComboBox();
+        _ConvOrder = new ComboBox();
+        _saveBtn = new Button();
+        value = new Label();
+        chBInvestigation = new CheckBox();
+        _saveAndStay = new Button();
+        checkBox1 = new CheckBox();
+        _ConvSign = new ComboBox();
+        _numericPanel.SuspendLayout();
+        SuspendLayout();
+        // 
+        // _rbFlag
+        // 
+        _rbFlag.AutoSize = true;
+        _rbFlag.Location = new Point(12, 12);
+        _rbFlag.Name = "_rbFlag";
+        _rbFlag.Size = new Size(63, 24);
+        _rbFlag.TabIndex = 0;
+        _rbFlag.TabStop = true;
+        _rbFlag.Text = "Флаг";
+        _rbFlag.UseVisualStyleBackColor = true;
+        // 
+        // _rbNumeric
+        // 
+        _rbNumeric.AutoSize = true;
+        _rbNumeric.Location = new Point(81, 12);
+        _rbNumeric.Name = "_rbNumeric";
+        _rbNumeric.Size = new Size(73, 24);
+        _rbNumeric.TabIndex = 1;
+        _rbNumeric.TabStop = true;
+        _rbNumeric.Text = "Число";
+        _rbNumeric.UseVisualStyleBackColor = true;
+        // 
+        // _nameBox
+        // 
+        _nameBox.Location = new Point(12, 77);
+        _nameBox.Name = "_nameBox";
+        _nameBox.Size = new Size(225, 27);
+        _nameBox.TabIndex = 2;
+        // 
+        // _idCombo
+        // 
+        _idCombo.DropDownStyle = ComboBoxStyle.DropDownList;
+        _idCombo.FormattingEnabled = true;
+        _idCombo.Location = new Point(12, 110);
+        _idCombo.Name = "_idCombo";
+        _idCombo.Size = new Size(225, 28);
+        _idCombo.TabIndex = 3;
+        // 
+        // _bitGrid
+        // 
+        _bitGrid.BackColor = Color.White;
+        _bitGrid.Location = new Point(12, 144);
+        _bitGrid.Name = "_bitGrid";
+        _bitGrid.Size = new Size(225, 262);
+        _bitGrid.TabIndex = 4;
+        _bitGrid.Text = "bitGridControl1";
+        // 
+        // _selectionLabel
+        // 
+        _selectionLabel.AutoSize = true;
+        _selectionLabel.Location = new Point(12, 409);
+        _selectionLabel.Name = "_selectionLabel";
+        _selectionLabel.Size = new Size(34, 20);
+        _selectionLabel.TabIndex = 5;
+        _selectionLabel.Text = "hint";
+        // 
+        // _numericPanel
+        // 
+        _numericPanel.Controls.Add(_ConvSign);
+        _numericPanel.Controls.Add(_unitCombo);
+        _numericPanel.Controls.Add(_ConvOrder);
+        _numericPanel.Location = new Point(12, 432);
+        _numericPanel.Name = "_numericPanel";
+        _numericPanel.Size = new Size(225, 72);
+        _numericPanel.TabIndex = 6;
+        // 
+        // _unitCombo
+        // 
+        _unitCombo.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        _unitCombo.FormattingEnabled = true;
+        _unitCombo.Location = new Point(3, 37);
+        _unitCombo.Name = "_unitCombo";
+        _unitCombo.Size = new Size(219, 28);
+        _unitCombo.TabIndex = 1;
+        // 
+        // _ConvOrder
+        // 
+        _ConvOrder.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        _ConvOrder.DropDownStyle = ComboBoxStyle.DropDownList;
+        _ConvOrder.FormattingEnabled = true;
+        _ConvOrder.Location = new Point(3, 3);
+        _ConvOrder.Name = "_ConvOrder";
+        _ConvOrder.Size = new Size(104, 28);
+        _ConvOrder.TabIndex = 0;
+        _ConvOrder.SelectedIndexChanged += _conversionCombo_SelectedIndexChanged;
+        // 
+        // _saveBtn
+        // 
+        _saveBtn.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+        _saveBtn.Location = new Point(12, 532);
+        _saveBtn.Name = "_saveBtn";
+        _saveBtn.Size = new Size(107, 63);
+        _saveBtn.TabIndex = 7;
+        _saveBtn.Text = "Сохранить";
+        _saveBtn.UseVisualStyleBackColor = true;
+        // 
+        // value
+        // 
+        value.AutoSize = true;
+        value.Location = new Point(12, 509);
+        value.Name = "value";
+        value.Size = new Size(44, 20);
+        value.TabIndex = 2;
+        value.Text = "value";
+        // 
+        // chBInvestigation
+        // 
+        chBInvestigation.AutoSize = true;
+        chBInvestigation.Location = new Point(12, 42);
+        chBInvestigation.Name = "chBInvestigation";
+        chBInvestigation.Size = new Size(121, 24);
+        chBInvestigation.TabIndex = 9;
+        chBInvestigation.Text = "Наблюдение";
+        chBInvestigation.UseVisualStyleBackColor = true;
+        // 
+        // _saveAndStay
+        // 
+        _saveAndStay.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+        _saveAndStay.Location = new Point(130, 532);
+        _saveAndStay.Name = "_saveAndStay";
+        _saveAndStay.Size = new Size(107, 63);
+        _saveAndStay.TabIndex = 10;
+        _saveAndStay.Text = "Сохранить и продолжить";
+        _saveAndStay.UseVisualStyleBackColor = true;
+        // 
+        // checkBox1
+        // 
+        checkBox1.AutoSize = true;
+        checkBox1.Location = new Point(139, 42);
+        checkBox1.Name = "checkBox1";
+        checkBox1.Size = new Size(106, 24);
+        checkBox1.TabIndex = 11;
+        checkBox1.Text = "Известные";
+        checkBox1.UseVisualStyleBackColor = true;
+        checkBox1.CheckedChanged += checkBox1_CheckedChanged;
+        // 
+        // _ConvSign
+        // 
+        _ConvSign.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        _ConvSign.DropDownStyle = ComboBoxStyle.DropDownList;
+        _ConvSign.FormattingEnabled = true;
+        _ConvSign.Location = new Point(118, 3);
+        _ConvSign.Name = "_ConvSign";
+        _ConvSign.Size = new Size(104, 28);
+        _ConvSign.TabIndex = 2;
+        // 
+        // ParameterDefinitionForm
+        // 
+        ClientSize = new Size(252, 607);
+        Controls.Add(checkBox1);
+        Controls.Add(_saveAndStay);
+        Controls.Add(chBInvestigation);
+        Controls.Add(value);
+        Controls.Add(_saveBtn);
+        Controls.Add(_numericPanel);
+        Controls.Add(_selectionLabel);
+        Controls.Add(_bitGrid);
+        Controls.Add(_idCombo);
+        Controls.Add(_nameBox);
+        Controls.Add(_rbNumeric);
+        Controls.Add(_rbFlag);
+        FormBorderStyle = FormBorderStyle.FixedDialog;
+        Name = "ParameterDefinitionForm";
+        Shown += ParameterDefinitionForm_Shown;
+        _numericPanel.ResumeLayout(false);
+        ResumeLayout(false);
+        PerformLayout();
+    }
+
+    private void checkBox1_CheckedChanged(object? sender, EventArgs e)
+    {
+        _bitGrid.IsUsedShowing = checkBox1.Checked;
+    }
+
+    private void ParameterDefinitionForm_Shown(object? sender, EventArgs e)
+    {
+        if (_selectedCanId != default)
+        {
+            var preSelected = _selectedCanId;
+            _idCombo.SelectedIndex = -1;
+            _idCombo.SelectedIndex = _idCombo.Items.IndexOf(preSelected.IdHex + "S");
+        }
+    }
+
+    protected override void OnFormClosed(FormClosedEventArgs e)
+    {
+        if (_selectedCanId != null)
+            _selectedCanId.PayloadUpdated -= CanId_PayloadUpdated;
+        base.OnFormClosed(e);
+    }
+
+    private void _conversionCombo_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        UpdateValue();
+    }
+
+    public void UpdateValue()
+    {
+        if (_rbFlag.Checked && _bitGrid.SelectedFrom is not null)
+        {
+            value.Text = _bitGrid.GetData().GetBit(_bitGrid.SelectedFrom.Value)
+                .ToString();
+        }
+        else if (_rbNumeric.Checked && _bitGrid.SelectedFrom is not null && _bitGrid.SelectedTo is not null)
+        {
+            value.Text = _bitGrid.GetData().GetBits(_bitGrid.SelectedFrom.Value,
+                _bitGrid.SelectedTo.Value - _bitGrid.SelectedFrom.Value + 1,
+                (NumericConversionOrder)_ConvOrder.SelectedIndex,
+                (NumericConversionSign)_ConvSign.SelectedIndex)
+                .ToString();
+        }
+    }
+}
