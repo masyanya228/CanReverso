@@ -2,10 +2,17 @@
 
 namespace CanAnalizer
 {
-    internal class BitStates
+    public class BitStates
     {
         public BitStates()
         {
+        }
+
+        public BitStates(List<BitReference> changed, List<BitReference> onlyTrue, List<BitReference> onlyFalse)
+        {
+            Changed = changed;
+            OnlyTrue = onlyTrue;
+            OnlyFalse = onlyFalse;
         }
 
         public List<BitReference> Changed { get; set; }

@@ -7,15 +7,13 @@ using CanAnalizer.UI;
 using System.Diagnostics;
 using System.IO.Ports;
 using System.Text;
-using System.Text.Encodings.Web;
-using System.Text.Json;
-using System.Text.Json.Serialization;
 
 namespace CanAnalizer
 {
     public partial class Form1 : Form
     {
         public List<ParameterDefinition> ParameterDefinitions = new List<ParameterDefinition>();
+        public BitStates BitStatesInfo = new BitStates();
 
         private readonly BindingSource _gridBinding = new();
 
@@ -97,7 +95,9 @@ namespace CanAnalizer
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            ParameterDefinitions.ReadFromFile();
+            ParameterDefinitions = DBExtentions.ReadFromFile<List<ParameterDefinition>>();
+            BitStatesInfo = DBExtentions.ReadFromFile<BitStates>("BitStates.json");
+            Text += " " + ParameterDefinitions.Where(x => !x.IsInvestigation).Sum(x => x.BitLength) * 100 / BitStatesInfo.Changed.Count + "%";
             //var filtered = CsvTraceParser.LoadAndDeduplicate(@"C:\Users\marse\Downloads\SavvyCAN_CIBuild\SavvyCAN-Windows_x64\stableLog_RoadToChilling.csv");
             //CsvTraceParser.WriteToFile(@"logs\trace_dedup.txt", filtered);
 
@@ -180,7 +180,6 @@ namespace CanAnalizer
         }
 
         // ===================== Парсинг SLCAN + обновление DataBag =====================
-
         private void ParseAndDispatch(string frame)
         {
             var parsed = TryParseSlcan(frame);
@@ -448,7 +447,6 @@ namespace CanAnalizer
         }
 
         // ===================== Разбор SLCAN =====================
-
         private static (string id, bool ext, int dlc, string data)? TryParseSlcan(string frame)
         {
             if (frame.Length < 2) return null;
@@ -540,14 +538,9 @@ namespace CanAnalizer
                 _sessionStatusLabel.Text = $"Проигрывание файла: {couter} / {total}";
                 progressBar1.Value = couter * 100 / total;
                 var res = BitStateAnalyzer.AnalyzeAll(_dataBag);
-                new BitStates()
-                {
-                    Changed = res.Changed,
-                    OnlyTrue = res.OnlyTrue,
-                    OnlyFalse = res.OnlyFalse,
-                }.SaveToFile("BitSates.json");
+                BitStateAnalyzer.Merge(BitStatesInfo, res).SaveToFile("BitStates.json");
                 BitStates check = new BitStates();
-                check.ReadFromFile("BitStates.json");
+                check=DBExtentions.ReadFromFile<BitStates>("BitStates.json");
             }
         }
     }

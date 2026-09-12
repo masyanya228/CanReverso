@@ -20,13 +20,12 @@ namespace CanAnalizer.Extentions
             File.WriteAllText(path, content, Encoding.UTF8);
         }
 
-        public static void ReadFromFile<T>(this T parameters, string path = "ParameterDefinitions.json") where T : class, new()
+        public static T ReadFromFile<T>(string path = "ParameterDefinitions.json") where T : class, new()
         {
             if (!File.Exists(path))
             {
                 Console.WriteLine("No parameter file. Empty BD");
-                parameters = new T();
-                return;
+                return new T();
             }
             string json = File.ReadAllText(path);
             var options = new JsonSerializerOptions
@@ -35,8 +34,7 @@ namespace CanAnalizer.Extentions
                 Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
             };
 
-            parameters = JsonSerializer.Deserialize<T>(json, options)
-                   ?? new T();
+            return JsonSerializer.Deserialize<T>(json, options);
         }
     }
 }
