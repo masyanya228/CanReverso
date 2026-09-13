@@ -30,11 +30,11 @@ namespace CanAnalizer.Entities
                 if (parameter.IsStateChanged(data))
                 {
                     if (parameter.IsInvestigation)
-                        LogService.Investigation(parameter, LastStamp);
+                        Form1.LogViewer.AddInvestigation(parameter, LastStamp);
                     else if(parameter.IsUndefinedEnumState())
-                        LogService.UndefinedEnumState(parameter, LastStamp);
+                        Form1.LogViewer.AddUndefinedEnumState(parameter, LastStamp);
                     else
-                        LogService.Defined(parameter, LastStamp);
+                        Form1.LogViewer.AddDefined(parameter, LastStamp);
                 }
             }
             PayloadUpdated?.Invoke(this, EventArgs.Empty);

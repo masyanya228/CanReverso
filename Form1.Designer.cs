@@ -35,12 +35,7 @@ partial class Form1
         _sessionStatusLabel = new Label();
         _splitContainer = new SplitContainer();
         _grid = new DataGridView();
-        _resultsBox = new TextBox();
-        menuStrip1 = new MenuStrip();
-        всеToolStripMenuItem = new ToolStripMenuItem();
-        наблюдениеToolStripMenuItem = new ToolStripMenuItem();
-        пересмотрToolStripMenuItem = new ToolStripMenuItem();
-        неизвестныеToolStripMenuItem = new ToolStripMenuItem();
+        logViewerControl1 = new CanAnalizer.UI.LogViewerControl();
         _refreshTimer = new System.Windows.Forms.Timer(components);
         _lockTimer = new System.Windows.Forms.Timer(components);
         progressBar1 = new ProgressBar();
@@ -54,7 +49,6 @@ partial class Form1
         _splitContainer.Panel2.SuspendLayout();
         _splitContainer.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)_grid).BeginInit();
-        menuStrip1.SuspendLayout();
         panel1.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
         splitContainer1.Panel1.SuspendLayout();
@@ -228,8 +222,7 @@ partial class Form1
         // 
         // _splitContainer.Panel2
         // 
-        _splitContainer.Panel2.Controls.Add(_resultsBox);
-        _splitContainer.Panel2.Controls.Add(menuStrip1);
+        _splitContainer.Panel2.Controls.Add(logViewerControl1);
         _splitContainer.Size = new Size(745, 544);
         _splitContainer.SplitterDistance = 326;
         _splitContainer.SplitterWidth = 10;
@@ -252,54 +245,13 @@ partial class Form1
         _grid.TabIndex = 0;
         _grid.CellMouseDoubleClick += _grid_CellMouseDoubleClick;
         // 
-        // _resultsBox
+        // logViewerControl1
         // 
-        _resultsBox.Dock = DockStyle.Fill;
-        _resultsBox.Font = new Font("Consolas", 9F);
-        _resultsBox.Location = new Point(0, 24);
-        _resultsBox.Multiline = true;
-        _resultsBox.Name = "_resultsBox";
-        _resultsBox.ReadOnly = true;
-        _resultsBox.ScrollBars = ScrollBars.Vertical;
-        _resultsBox.Size = new Size(745, 184);
-        _resultsBox.TabIndex = 0;
-        // 
-        // menuStrip1
-        // 
-        menuStrip1.Items.AddRange(new ToolStripItem[] { всеToolStripMenuItem, наблюдениеToolStripMenuItem, пересмотрToolStripMenuItem, неизвестныеToolStripMenuItem });
-        menuStrip1.Location = new Point(0, 0);
-        menuStrip1.Name = "menuStrip1";
-        menuStrip1.Size = new Size(745, 24);
-        menuStrip1.TabIndex = 1;
-        menuStrip1.Text = "menuStrip1";
-        // 
-        // всеToolStripMenuItem
-        // 
-        всеToolStripMenuItem.Checked = true;
-        всеToolStripMenuItem.CheckState = CheckState.Checked;
-        всеToolStripMenuItem.Name = "всеToolStripMenuItem";
-        всеToolStripMenuItem.Size = new Size(78, 20);
-        всеToolStripMenuItem.Text = "Известные";
-        // 
-        // наблюдениеToolStripMenuItem
-        // 
-        наблюдениеToolStripMenuItem.Name = "наблюдениеToolStripMenuItem";
-        наблюдениеToolStripMenuItem.Size = new Size(90, 20);
-        наблюдениеToolStripMenuItem.Text = "Наблюдение";
-        // 
-        // пересмотрToolStripMenuItem
-        // 
-        пересмотрToolStripMenuItem.Checked = true;
-        пересмотрToolStripMenuItem.CheckState = CheckState.Checked;
-        пересмотрToolStripMenuItem.Name = "пересмотрToolStripMenuItem";
-        пересмотрToolStripMenuItem.Size = new Size(81, 20);
-        пересмотрToolStripMenuItem.Text = "Пересмотр";
-        // 
-        // неизвестныеToolStripMenuItem
-        // 
-        неизвестныеToolStripMenuItem.Name = "неизвестныеToolStripMenuItem";
-        неизвестныеToolStripMenuItem.Size = new Size(91, 20);
-        неизвестныеToolStripMenuItem.Text = "Неизвестные";
+        logViewerControl1.Dock = DockStyle.Fill;
+        logViewerControl1.Location = new Point(0, 0);
+        logViewerControl1.Name = "logViewerControl1";
+        logViewerControl1.Size = new Size(745, 208);
+        logViewerControl1.TabIndex = 0;
         // 
         // _refreshTimer
         // 
@@ -380,12 +332,9 @@ partial class Form1
         _topPanel.PerformLayout();
         _splitContainer.Panel1.ResumeLayout(false);
         _splitContainer.Panel2.ResumeLayout(false);
-        _splitContainer.Panel2.PerformLayout();
         ((System.ComponentModel.ISupportInitialize)_splitContainer).EndInit();
         _splitContainer.ResumeLayout(false);
         ((System.ComponentModel.ISupportInitialize)_grid).EndInit();
-        menuStrip1.ResumeLayout(false);
-        menuStrip1.PerformLayout();
         panel1.ResumeLayout(false);
         panel1.PerformLayout();
         splitContainer1.Panel1.ResumeLayout(false);
@@ -416,7 +365,6 @@ partial class Form1
 
     private System.Windows.Forms.SplitContainer _splitContainer;
     private System.Windows.Forms.DataGridView _grid;
-    private System.Windows.Forms.TextBox _resultsBox;
 
     private System.Windows.Forms.Timer _refreshTimer;
     private System.Windows.Forms.Timer _lockTimer;
@@ -426,9 +374,5 @@ partial class Form1
     private Panel panel1;
     private SplitContainer splitContainer1;
     private DataGridView _ParamDefGrid;
-    private MenuStrip menuStrip1;
-    private ToolStripMenuItem всеToolStripMenuItem;
-    private ToolStripMenuItem наблюдениеToolStripMenuItem;
-    private ToolStripMenuItem пересмотрToolStripMenuItem;
-    private ToolStripMenuItem неизвестныеToolStripMenuItem;
+    public UI.LogViewerControl logViewerControl1;
 }

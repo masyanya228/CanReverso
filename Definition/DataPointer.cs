@@ -1,10 +1,14 @@
-﻿namespace CanAnalizer
+﻿using System.Text.Json.Serialization;
+
+namespace CanAnalizer
 {
     public class DataPointer
     {
-        public string IdKey { get; init; }
-        public int BitFrom { get; init; }
-        public int BitTo { get; init; }
+        public string IdKey { get; set; }
+        public int BitFrom { get; set; }
+        public int BitTo { get; set; }
+
+        [JsonIgnore]
         public int BitLength => BitTo - BitFrom + 1;
     }
 }

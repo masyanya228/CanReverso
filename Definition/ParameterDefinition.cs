@@ -1,18 +1,21 @@
 ﻿using CanAnalizer.Definition;
 using CanAnalizer.Extentions;
+using System.Text.Json.Serialization;
 
 namespace CanAnalizer;
 
 public class ParameterDefinition : DataPointer
 {
     public Guid Id { get; set; }
-    public required string Name { get; init; }
-    public required ParameterKind Kind { get; init; }
+    public string Name { get; set; }
+    public ParameterKind Kind { get; set; }
     public NumericConversionSign? ConversionSign { get; set; }
     public NumericConversionOrder? ConversionOrder { get; set; }
-    public string? Unit { get; init; }
+    public string? Unit { get; set; }
     public bool IsHide { get; set; }
     public bool IsInvestigation { get; set; }
+    
+    [JsonIgnore]
     public object State { get; set; }
     public EnumStates? EnumStatesInfo { get; set; }
 
@@ -78,7 +81,7 @@ public class ParameterDefinition : DataPointer
     {
         if (Kind == ParameterKind.Flag)
         {
-            var prevState = State != null && (bool)State;
+            var prevState = State != null && State is bool && (bool)State;
             var newState = newBytes.GetBit(BitFrom);
             State = newState;
             return prevState != newState;

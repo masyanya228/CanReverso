@@ -14,8 +14,8 @@ namespace CanAnalizer
     public partial class Form1 : Form
     {
         public static List<ParameterDefinition> ParameterDefinitions = new List<ParameterDefinition>();
+        public static LogViewerControl LogViewer;
         public static BitStates BitStatesInfo = new BitStates();
-        public static LogService LogService = new LogService();
 
         private readonly BindingSource _gridBinding = new();
         private readonly BindingSource _paramDefBinding = new();
@@ -48,7 +48,9 @@ namespace CanAnalizer
 
         private void Form1_Load(object sender, EventArgs e)
         {
+            LogViewer = logViewerControl1;
             ParameterDefinitions = DBExtentions.ReadFromFile<List<ParameterDefinition>>();
+            //ParameterDefinitions.SaveToFile();
             BitStatesInfo = DBExtentions.ReadFromFile<BitStates>("BitStates.json");
             Text += " " + ParameterDefinitions.Where(x => !x.IsInvestigation).Sum(x => x.BitLength) * 100 / BitStatesInfo.Changed.Count + "%";
 
@@ -102,7 +104,11 @@ namespace CanAnalizer
             var dialogRes = dialog.ShowDialog(this);
             if (dialog.Result != null)
             {
-                ParameterDefinitions.Add(dialog.Result);
+                if (dialog.Result.Id == default)
+                {
+                    dialog.Result.Id = Guid.NewGuid();
+                    ParameterDefinitions.Add(dialog.Result);
+                }
                 ParameterDefinitions.SaveToFile();
                 MessageBox.Show($"Параметр сохранён:\n{dialog.Result}", "Готово");
             }
@@ -336,7 +342,7 @@ namespace CanAnalizer
             _stopSessionBtn.Enabled = true;
 
             _sessionStatusLabel.Text = "Сессия идёт. Повторов записано: 0";
-            _resultsBox.Clear();
+            //_resultsBox.Clear();
         }
 
         private void MarkBefore()
@@ -434,7 +440,7 @@ namespace CanAnalizer
                 sb.AppendLine();
             }
 
-            _resultsBox.Text = sb.ToString();
+            //_resultsBox.Text = sb.ToString();
         }
 
         // ===================== Разбор SLCAN =====================

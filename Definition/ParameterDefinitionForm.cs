@@ -88,9 +88,6 @@ public class ParameterDefinitionForm : Form
         _idCombo.SelectedIndexChanged += (_, _) => OnIdSelected();
 
         _bitGrid.SelectionChanged += (_, _) => UpdateSelectionLabel();
-
-        _saveBtn.Click += (_, _) => OnSave();
-        _saveAndStay.Click += (_, _) => OnSave(true);
     }
 
     private void UpdateModeVisibility()
@@ -200,19 +197,24 @@ public class ParameterDefinitionForm : Form
             unit = _unitCombo.Text;
         }
 
-        Result = new ParameterDefinition
+        if (_parameterToEdit is null)
         {
-            Id = Guid.NewGuid(),
-            Name = _nameBox.Text.Trim(),
-            IdKey = idKey,
-            Kind = kind,
-            BitFrom = bitFrom,
-            BitTo = bitTo,
-            ConversionOrder = kind == ParameterKind.Numeric ? (NumericConversionOrder)_ConvOrder.SelectedIndex : null,
-            ConversionSign = kind == ParameterKind.Numeric ? (NumericConversionSign)_ConvSign.SelectedIndex : null,
-            Unit = unit,
-            IsInvestigation = chBInvestigation.Checked,
-        };
+            Result = new ParameterDefinition();
+        }
+        else
+        {
+            Result = _parameterToEdit;
+        }
+
+        Result.Name = _nameBox.Text.Trim();
+        Result.IdKey = idKey;
+        Result.Kind = kind;
+        Result.BitFrom = bitFrom;
+        Result.BitTo = bitTo;
+        Result.ConversionOrder = kind == ParameterKind.Numeric ? (NumericConversionOrder)_ConvOrder.SelectedIndex : null;
+        Result.ConversionSign = kind == ParameterKind.Numeric ? (NumericConversionSign)_ConvSign.SelectedIndex : null;
+        Result.Unit = unit;
+        Result.IsInvestigation = chBInvestigation.Checked;
 
         DialogResult = isContinue ? DialogResult.Continue : DialogResult.OK;
         Close();
@@ -344,6 +346,7 @@ public class ParameterDefinitionForm : Form
         _saveBtn.TabIndex = 7;
         _saveBtn.Text = "Сохранить";
         _saveBtn.UseVisualStyleBackColor = true;
+        _saveBtn.Click += _saveBtn_Click;
         // 
         // value
         // 
@@ -373,6 +376,7 @@ public class ParameterDefinitionForm : Form
         _saveAndStay.TabIndex = 10;
         _saveAndStay.Text = "Сохранить и продолжить";
         _saveAndStay.UseVisualStyleBackColor = true;
+        _saveAndStay.Click += _saveAndStay_Click;
         // 
         // checkBox1
         // 
@@ -461,5 +465,15 @@ public class ParameterDefinitionForm : Form
                 (NumericConversionSign)_ConvSign.SelectedIndex)
                 .ToString();
         }
+    }
+
+    private void _saveAndStay_Click(object sender, EventArgs e)
+    {
+        OnSave(true);
+    }
+
+    private void _saveBtn_Click(object sender, EventArgs e)
+    {
+        OnSave();
     }
 }
