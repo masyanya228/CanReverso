@@ -96,6 +96,14 @@ public class BitGridControl : Control
         return (_data[col] >> (7 - row)) & 1;
     }
 
+    public void SetSelection(int from, int to)
+    {
+        SelectedFrom = from;
+        SelectedTo = to;
+        SelectionChanged?.Invoke(this, EventArgs.Empty);
+        Invalidate();
+    }
+
     protected override void OnMouseDown(MouseEventArgs e)
     {
         base.OnMouseDown(e);

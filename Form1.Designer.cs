@@ -360,6 +360,7 @@ partial class Form1
         _ParamDefGrid.Name = "_ParamDefGrid";
         _ParamDefGrid.Size = new Size(345, 544);
         _ParamDefGrid.TabIndex = 0;
+        _ParamDefGrid.CellMouseDoubleClick += _ParamDefGrid_CellMouseDoubleClick;
         // 
         // Form1
         // 

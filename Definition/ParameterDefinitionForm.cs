@@ -8,6 +8,7 @@ public class ParameterDefinitionForm : Form
     private readonly DataBag _dataBag;
     private readonly IList<ParameterDefinition> _existingDefinitions;
     private CanId? _selectedCanId;
+    private ParameterDefinition _parameterToEdit;
 
     public ParameterDefinition? Result { get; private set; }
 
@@ -29,11 +30,12 @@ public class ParameterDefinitionForm : Form
     private static readonly string[] CommonUnits =
             ["об/мин", "км/ч", "°", "%", "В", "А", "°C", "кПа", "л", "Н·м"];
 
-    public ParameterDefinitionForm(DataBag dataBag, IList<ParameterDefinition> existingDefinitions, CanId canId = default)
+    public ParameterDefinitionForm(DataBag dataBag, IList<ParameterDefinition> existingDefinitions, CanId canId = default, ParameterDefinition parameter = null)
     {
         _dataBag = dataBag;
         _existingDefinitions = existingDefinitions;
         _selectedCanId = canId;
+        _parameterToEdit = parameter;
         Text = "Добавить расшифровку параметра";
         Width = 420;
         Height = 620;
@@ -51,6 +53,31 @@ public class ParameterDefinitionForm : Form
         _unitCombo.Items.AddRange(CommonUnits);
 
         UpdateModeVisibility();
+        if (_parameterToEdit is not null)
+        {
+            SetParameterToEdit(_parameterToEdit);
+            UpdateSelectionLabel();
+        }
+    }
+
+    private void SetParameterToEdit(ParameterDefinition parameterToEdit)
+    {
+        _selectedCanId = _dataBag.IdsByKey[_parameterToEdit.IdKey];
+        SetCanId();
+        _nameBox.Text = parameterToEdit.Name;
+        if (_parameterToEdit.Kind == ParameterKind.Numeric)
+        {
+            _rbNumeric.Checked = true;
+            _ConvOrder.SelectedIndex = (int)_parameterToEdit.ConversionOrder!;
+            _ConvSign.SelectedIndex = (int)_parameterToEdit.ConversionSign!;
+            _bitGrid.SetSelection(_parameterToEdit.BitFrom, _parameterToEdit.BitTo);
+        }
+        else
+        {
+            _bitGrid.SetSelection(_parameterToEdit.BitFrom, _parameterToEdit.BitTo);
+        }
+        _unitCombo.Text = _parameterToEdit.Unit;
+        chBInvestigation.Checked = _parameterToEdit.IsInvestigation;
     }
 
     private void BuildBehavior()
@@ -83,7 +110,6 @@ public class ParameterDefinitionForm : Form
 
     private void OnIdSelected()
     {
-        // Отписываемся от предыдущего ID перед переключением на новый
         if (_selectedCanId != null)
             _selectedCanId.PayloadUpdated -= CanId_PayloadUpdated;
 
@@ -111,10 +137,6 @@ public class ParameterDefinitionForm : Form
         _bitGrid.SetUsedBits(usedBits);
     }
 
-
-    // ВАЖНО: предполагается сигнатура event EventHandler? PayloadUpdated на CanId,
-    // срабатывающая из потока приёма COM-порта - поэтому обязателен Invoke на UI-поток.
-    // Если у вас другая сигнатура события - поправьте эту подписку под неё.
     private void CanId_PayloadUpdated(object? sender, EventArgs e)
     {
         if (InvokeRequired)
@@ -389,16 +411,22 @@ public class ParameterDefinitionForm : Form
     private void checkBox1_CheckedChanged(object? sender, EventArgs e)
     {
         _bitGrid.IsUsedShowing = checkBox1.Checked;
+        _bitGrid.Invalidate();
     }
 
     private void ParameterDefinitionForm_Shown(object? sender, EventArgs e)
     {
         if (_selectedCanId != default)
         {
-            var preSelected = _selectedCanId;
-            _idCombo.SelectedIndex = -1;
-            _idCombo.SelectedIndex = _idCombo.Items.IndexOf(preSelected.IdHex + "S");
+            SetCanId();
         }
+    }
+
+    private void SetCanId()
+    {
+        var preSelected = _selectedCanId;
+        _idCombo.SelectedIndex = -1;
+        _idCombo.SelectedIndex = _idCombo.Items.IndexOf(preSelected.IdHex + "S");
     }
 
     protected override void OnFormClosed(FormClosedEventArgs e)

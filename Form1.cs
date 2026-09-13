@@ -31,6 +31,7 @@ namespace CanAnalizer
         private AnalysisSession? _activeSession;
         private TimeSpan? _currentRepetitionStart;
         private TimeSpan _lockedUntil; // "До действия" заблокировано, пока clock < _lockedUntil
+        private bool IsLogDisabled = false;
 
         public Form1()
         {
@@ -42,6 +43,22 @@ namespace CanAnalizer
 
             RefreshPorts();
         }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            ParameterDefinitions = DBExtentions.ReadFromFile<List<ParameterDefinition>>();
+            BitStatesInfo = DBExtentions.ReadFromFile<BitStates>("BitStates.json");
+            Text += " " + ParameterDefinitions.Where(x => !x.IsInvestigation).Sum(x => x.BitLength) * 100 / BitStatesInfo.Changed.Count + "%";
+
+            SetupParamDefGrid();
+            //var filtered = CsvTraceParser.LoadAndDeduplicate(@"C:\Users\marse\Downloads\SavvyCAN_CIBuild\SavvyCAN-Windows_x64\stableLog_RoadToChilling.csv");
+            //CsvTraceParser.WriteToFile(@"logs\trace_dedup.txt", filtered);
+
+            //var packets = CsvTraceParser.Load(@"logs\trace_dedup.txt");
+            //CsvTraceParser.WriteToFile(@"logs\filtered510.txt", packets.Where(x => x.IdHex == "00000510"));
+        }
+
+        private void Form1_FormClosing(object? sender, FormClosingEventArgs e) => Disconnect();
 
         private void RefreshBtn_Click(object? sender, EventArgs e) => RefreshPorts();
         private void ConnectBtn_Click(object? sender, EventArgs e) => ToggleConnection();
@@ -58,7 +75,6 @@ namespace CanAnalizer
         private void RefreshTimer_Tick(object? sender, EventArgs e) => RefreshGrid();
         private void LockTimer_Tick(object? sender, EventArgs e) => UpdateLockState();
 
-        private void Form1_FormClosing(object? sender, FormClosingEventArgs e) => Disconnect();
 
         private void _grid_CellMouseDoubleClick(object? sender, DataGridViewCellMouseEventArgs e)
         {
@@ -77,9 +93,9 @@ namespace CanAnalizer
             }
         }
 
-        private void OpenParameterDefinitionDialog(CanId canId = default)
+        private void OpenParameterDefinitionDialog(CanId canId = default, ParameterDefinition parameter = default)
         {
-            var dialog = new ParameterDefinitionForm(_dataBag, ParameterDefinitions, canId);
+            var dialog = new ParameterDefinitionForm(_dataBag, ParameterDefinitions, canId, parameter);
         a:
             var dialogRes = dialog.ShowDialog(this);
             if (dialog.Result != null)
@@ -92,20 +108,6 @@ namespace CanAnalizer
             {
                 goto a;
             }
-        }
-
-        private void Form1_Load(object sender, EventArgs e)
-        {
-            ParameterDefinitions = DBExtentions.ReadFromFile<List<ParameterDefinition>>();
-            BitStatesInfo = DBExtentions.ReadFromFile<BitStates>("BitStates.json");
-            Text += " " + ParameterDefinitions.Where(x => !x.IsInvestigation).Sum(x => x.BitLength) * 100 / BitStatesInfo.Changed.Count + "%";
-
-            SetupParamDefGrid();
-            //var filtered = CsvTraceParser.LoadAndDeduplicate(@"C:\Users\marse\Downloads\SavvyCAN_CIBuild\SavvyCAN-Windows_x64\stableLog_RoadToChilling.csv");
-            //CsvTraceParser.WriteToFile(@"logs\trace_dedup.txt", filtered);
-
-            //var packets = CsvTraceParser.Load(@"logs\trace_dedup.txt");
-            //CsvTraceParser.WriteToFile(@"logs\filtered510.txt", packets.Where(x => x.IdHex == "00000510"));
         }
 
         // ===================== Подключение к порту =====================
@@ -289,7 +291,7 @@ namespace CanAnalizer
                 var matchedById = ParameterDefinitions.Where(x => x.IsIDMatch(key)).ToArray();
                 foreach (var parameter in matchedById)
                 {
-                    if (parameter.IsStateChanged(canId.LastPayload?.Data ?? new byte[8], target.Data, out string curState))
+                    if (!IsLogDisabled && parameter.IsStateChanged(canId.LastPayload?.Data ?? new byte[8], target.Data, out string curState))
                     {
                         BeginInvoke(() => { _resultsBox.AppendText($"{parameter.Name}: {curState}\r\n"); });
                     }
@@ -301,7 +303,7 @@ namespace CanAnalizer
                 var matchedById = ParameterDefinitions.Where(x => x.IsIDMatch(key)).ToArray();
                 foreach (var parameter in matchedById)
                 {
-                    if (parameter.IsStateChanged(canId.LastPayload.Data, target.Data, out string curState))
+                    if (!IsLogDisabled && parameter.IsStateChanged(canId.LastPayload.Data, target.Data, out string curState))
                     {
                         BeginInvoke(() => { _resultsBox.AppendText($"{parameter.Name}: {curState}\r\n"); });
                     }
@@ -510,6 +512,7 @@ namespace CanAnalizer
 
         private async void подсчитатьМетрикиToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            IsLogDisabled = true;
             var total = 0;
             var couter = 0;
             int linesPerTick = 10000;
@@ -545,8 +548,9 @@ namespace CanAnalizer
                 var res = BitStateAnalyzer.AnalyzeAll(_dataBag);
                 BitStateAnalyzer.Merge(BitStatesInfo, res).SaveToFile("BitStates.json");
                 BitStates check = new BitStates();
-                check=DBExtentions.ReadFromFile<BitStates>("BitStates.json");
+                check = DBExtentions.ReadFromFile<BitStates>("BitStates.json");
             }
+            IsLogDisabled = false;
         }
 
 
@@ -625,7 +629,7 @@ namespace CanAnalizer
             };
 
             _ParamDefGrid.DataSource = _paramDefBinding;
-            _paramDefBinding.DataSource = ParameterDefinitions;
+            _paramDefBinding.DataSource = ParameterDefinitions.OrderBy(x => x.BitFrom).OrderBy(x => x.IdKey).ToArray();
         }
 
         private void RefreshParamDefGrid()
@@ -640,6 +644,13 @@ namespace CanAnalizer
                     ? $"{pd.BitLength} ({pd.BitFrom}-{pd.BitTo})"
                     : "";
             }
+        }
+
+        private void _ParamDefGrid_CellMouseDoubleClick(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+            var selected = _paramDefBinding[e.RowIndex] as ParameterDefinition;
+            OpenParameterDefinitionDialog(default, ParameterDefinitions.FirstOrDefault(x => x.Id == selected.Id));
         }
     }
 }
