@@ -1,4 +1,4 @@
-﻿using static System.Windows.Forms.VisualStyles.VisualStyleElement.TextBox;
+﻿using CanAnalizer.Logging;
 
 namespace CanAnalizer.Entities
 {
@@ -14,8 +14,6 @@ namespace CanAnalizer.Entities
 
         public int AmountPerSec { get; set; }
 
-        // Момент прихода ПОСЛЕДНЕГО сообщения этого ID (любого payload'а).
-        // Используется только для расчёта AmountPerSec (EMA).
         public TimeSpan LastStamp { get; set; }
 
         public CanPayload? LastPayload { get; set; }
@@ -31,8 +29,12 @@ namespace CanAnalizer.Entities
             {
                 if (parameter.IsStateChanged(data))
                 {
-                    //todo - logging
-                    //BeginInvoke() => { _resultsBox.AppendText($"{parameter.GetName()}: {parameter.GetState()}\r\n"); });
+                    if (parameter.IsInvestigation)
+                        LogService.Investigation(parameter, LastStamp);
+                    else if(parameter.IsUndefinedEnumState())
+                        LogService.UndefinedEnumState(parameter, LastStamp);
+                    else
+                        LogService.Defined(parameter, LastStamp);
                 }
             }
             PayloadUpdated?.Invoke(this, EventArgs.Empty);

@@ -3,18 +3,14 @@ using CanAnalizer.Extentions;
 
 namespace CanAnalizer;
 
-public class ParameterDefinition
+public class ParameterDefinition : DataPointer
 {
     public Guid Id { get; set; }
     public required string Name { get; init; }
-    public required string IdKey { get; init; }
     public required ParameterKind Kind { get; init; }
-    public required int BitFrom { get; init; }
-    public required int BitTo { get; init; }
     public NumericConversionSign? ConversionSign { get; set; }
     public NumericConversionOrder? ConversionOrder { get; set; }
     public string? Unit { get; init; }
-    public int BitLength => BitTo - BitFrom + 1;
     public bool IsHide { get; set; }
     public bool IsInvestigation { get; set; }
     public object State { get; set; }
@@ -50,6 +46,15 @@ public class ParameterDefinition
         {
             return State?.ToString() ?? "";
         }
+    }
+
+    public bool IsUndefinedEnumState()
+    {
+        if (State is int && EnumStatesInfo is not null)
+        {
+            return !EnumStatesInfo.EnumValues.ContainsKey((int)State);
+        }
+        return false;
     }
 
     public override string ToString()

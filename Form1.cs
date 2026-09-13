@@ -2,6 +2,7 @@ using CanAnalizer.Analize;
 using CanAnalizer.Analysis;
 using CanAnalizer.Entities;
 using CanAnalizer.Extentions;
+using CanAnalizer.Logging;
 using CanAnalizer.UI;
 
 using System.Diagnostics;
@@ -14,6 +15,7 @@ namespace CanAnalizer
     {
         public static List<ParameterDefinition> ParameterDefinitions = new List<ParameterDefinition>();
         public static BitStates BitStatesInfo = new BitStates();
+        public static LogService LogService = new LogService();
 
         private readonly BindingSource _gridBinding = new();
         private readonly BindingSource _paramDefBinding = new();
@@ -305,7 +307,6 @@ namespace CanAnalizer
 
         private void RefreshGrid()
         {
-            //return;
             var rows = _dataBag.IdsByKey.Values
                 .OrderBy(c => c.IdHex)
                 .Select(c => new DisplayRow(
@@ -566,7 +567,7 @@ namespace CanAnalizer
             _ParamDefGrid.Columns.Add(new DataGridViewCheckBoxColumn
             {
                 Name = "IsInvestigationColumn",
-                HeaderText = "В работе",
+                HeaderText = "Наблюдение",
                 DataPropertyName = nameof(ParameterDefinition.IsInvestigation),
                 ReadOnly = false
             });
