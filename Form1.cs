@@ -12,8 +12,8 @@ namespace CanAnalizer
 {
     public partial class Form1 : Form
     {
-        public List<ParameterDefinition> ParameterDefinitions = new List<ParameterDefinition>();
-        public BitStates BitStatesInfo = new BitStates();
+        public static List<ParameterDefinition> ParameterDefinitions = new List<ParameterDefinition>();
+        public static BitStates BitStatesInfo = new BitStates();
 
         private readonly BindingSource _gridBinding = new();
         private readonly BindingSource _paramDefBinding = new();
@@ -287,34 +287,17 @@ namespace CanAnalizer
             {
                 target = new CanPayload { Id = canId, Data = data, Amount = 0, Updated = now };
                 canId.UniqPayloads.Add(target);
-                canId.RaisePayloadUpdated();
-                var matchedById = ParameterDefinitions.Where(x => x.IsIDMatch(key)).ToArray();
-                foreach (var parameter in matchedById)
-                {
-                    if (!IsLogDisabled && parameter.IsStateChanged(canId.LastPayload?.Data ?? new byte[8], target.Data, out string curState))
-                    {
-                        BeginInvoke(() => { _resultsBox.AppendText($"{parameter.Name}: {curState}\r\n"); });
-                    }
-                }
+                canId.RaisePayloadUpdated(target.Data);
             }
             else if (!ReferenceEquals(target, canId.LastPayload))
             {
-                canId.RaisePayloadUpdated();
-                var matchedById = ParameterDefinitions.Where(x => x.IsIDMatch(key)).ToArray();
-                foreach (var parameter in matchedById)
-                {
-                    if (!IsLogDisabled && parameter.IsStateChanged(canId.LastPayload.Data, target.Data, out string curState))
-                    {
-                        BeginInvoke(() => { _resultsBox.AppendText($"{parameter.Name}: {curState}\r\n"); });
-                    }
-                }
                 target.Updated = now;
+                canId.RaisePayloadUpdated(target.Data);
             }
 
             target.Amount++;
             canId.LastPayload = target;
 
-            // Если сейчас идёт запись сессии анализа - параллельно копируем сырой кадр
             _activeSession?.Frames.Add(new RawFrame { Stamp = now, IdKey = key, Data = data });
         }
 
@@ -487,7 +470,7 @@ namespace CanAnalizer
             var fields = line.Split(',');
             if (fields.Length < 6) return null;
 
-            string idHex = fields[1].TrimStart('0');
+            string idHex = fields[1].TrimStart('0').PadLeft(3, '0');
             if (!bool.TryParse(fields[2], out bool ext)) return null;
             if (!int.TryParse(fields[5], out int dlc)) return null;
             if (dlc is < 0 or > 8) return null;

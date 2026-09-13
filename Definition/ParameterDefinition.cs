@@ -1,4 +1,5 @@
-﻿using CanAnalizer.Extentions;
+﻿using CanAnalizer.Definition;
+using CanAnalizer.Extentions;
 
 namespace CanAnalizer;
 
@@ -17,6 +18,39 @@ public class ParameterDefinition
     public bool IsHide { get; set; }
     public bool IsInvestigation { get; set; }
     public object State { get; set; }
+    public EnumStates? EnumStatesInfo { get; set; }
+
+    public string GetName() => EnumStatesInfo?.OverrideName ?? Name;
+
+    public string GetState()
+    {
+        if (State is int)
+        {
+            if (EnumStatesInfo is not null)
+            {
+                if (EnumStatesInfo.EnumValues.TryGetValue((int)State, out string? enumVal))
+                {
+                    return enumVal ?? "-";
+                }
+                else
+                {
+                    return (int)State + "?";
+                }
+            }
+            else
+            {
+                return State.ToString();
+            }
+        }
+        else if (State is bool stateBool)
+        {
+            return stateBool ? "ВКЛ." : "выкл.";
+        }
+        else
+        {
+            return State?.ToString() ?? "";
+        }
+    }
 
     public override string ToString()
     {
@@ -35,22 +69,20 @@ public class ParameterDefinition
         return IdKey.TrimStart('0') == idKey.TrimStart('0');
     }
 
-    public bool IsStateChanged(byte[] prevBytes, byte[] newBytes, out string curState)
+    public bool IsStateChanged(byte[] newBytes)
     {
         if (Kind == ParameterKind.Flag)
         {
-            var prevState = prevBytes is not null ? prevBytes.GetBit(BitFrom) : false;
+            var prevState = State != null && (bool)State;
             var newState = newBytes.GetBit(BitFrom);
             State = newState;
-            curState = newState.ToString();
             return prevState != newState;
         }
         else if (Kind == ParameterKind.Numeric)
         {
-            var prevState = prevBytes is not null ? prevBytes.GetBits(BitFrom, BitLength, ConversionOrder!.Value, ConversionSign!.Value) : 0;
+            var prevState = State == null ? 0 : (int)State;
             var newState = newBytes.GetBits(BitFrom, BitLength, ConversionOrder!.Value, ConversionSign!.Value);
             State = newState;
-            curState = newState.ToString();
             return prevState != newState;
         }
         else

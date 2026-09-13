@@ -1,8 +1,12 @@
-﻿namespace CanAnalizer.Entities
+﻿using static System.Windows.Forms.VisualStyles.VisualStyleElement.TextBox;
+
+namespace CanAnalizer.Entities
 {
     public class CanId
     {
         public string IdHex { get; init; } = "";
+
+        public string IdKey => IdHex + (Extended ? "E" : "S");
 
         public bool Extended { get; init; }
 
@@ -20,6 +24,18 @@
 
         public event EventHandler? PayloadUpdated;
 
-        public void RaisePayloadUpdated() => PayloadUpdated?.Invoke(this, EventArgs.Empty);
+        public void RaisePayloadUpdated(byte[] data)
+        {
+            var matchedById = Form1.ParameterDefinitions.Where(x => x.IsIDMatch(IdKey)).ToArray();
+            foreach (var parameter in matchedById)
+            {
+                if (parameter.IsStateChanged(data))
+                {
+                    //todo - logging
+                    //BeginInvoke() => { _resultsBox.AppendText($"{parameter.GetName()}: {parameter.GetState()}\r\n"); });
+                }
+            }
+            PayloadUpdated?.Invoke(this, EventArgs.Empty);
+        }
     }
 }
