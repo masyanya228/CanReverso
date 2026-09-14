@@ -130,6 +130,8 @@ namespace CanAnalizer
             _portCombo.Items.Clear();
             _portCombo.Items.AddRange(SerialPort.GetPortNames());
             if (_portCombo.Items.Count > 0) _portCombo.SelectedIndex = 0;
+            if (_portCombo.Items.Contains("COM14"))
+                _portCombo.SelectedItem = "COM14";
         }
 
         private void ToggleConnection()
