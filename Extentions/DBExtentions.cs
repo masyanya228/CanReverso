@@ -16,7 +16,7 @@ namespace CanAnalizer.Extentions
                 DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull
             };
 
-            var content = JsonSerializer.Serialize(parameters);
+            var content = JsonSerializer.Serialize(parameters, options);
             File.WriteAllText(path, content, Encoding.UTF8);
         }
 

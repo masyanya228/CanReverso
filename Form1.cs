@@ -316,7 +316,6 @@ namespace CanAnalizer
 
         private record DisplayRow(string Id, string Type, int RatePerSec, ulong TotalCount, int UniqCount, string LastData);
 
-
         private void SetupGrid()
         {
             _grid.AutoGenerateColumns = false;
@@ -631,8 +630,13 @@ namespace CanAnalizer
         private void _ParamDefGrid_CellMouseDoubleClick(object sender, DataGridViewCellMouseEventArgs e)
         {
             if (e.RowIndex < 0) return;
-            var selected = _paramDefBinding[e.RowIndex] as ParameterDefinition;
-            OpenParameterDefinitionDialog(default, ParameterDefinitions.FirstOrDefault(x => x.Id == selected.Id));
+
+            //var row = _ParamDefGrid.Rows[e.RowIndex];
+            //string idHex = (string)row.Cells["Id"].Value;
+            //string type = (string)row.Cells["Type"].Value; // "Std" или "Ext"
+            //string key = idHex + (type == "Ext" ? "E" : "S");
+            
+            OpenParameterDefinitionDialog(default, ParameterDefinitions[e.RowIndex]);
         }
     }
 }
