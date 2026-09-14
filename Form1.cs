@@ -545,6 +545,8 @@ namespace CanAnalizer
 
 
         private const string BitLengthColumnName = "BitRange";
+        private const string NameColumnName = "Name";
+        private const string StateColumnName = "State";
         private void SetupParamDefGrid()
         {
             _ParamDefGrid.AutoGenerateColumns = false;
@@ -556,17 +558,15 @@ namespace CanAnalizer
 
             _ParamDefGrid.Columns.Add(new DataGridViewTextBoxColumn
             {
-                Name = "NameColumn",
+                Name = NameColumnName,
                 HeaderText = "Название",
-                DataPropertyName = nameof(ParameterDefinition.Name),
                 ReadOnly = true
             });
 
             _ParamDefGrid.Columns.Add(new DataGridViewTextBoxColumn
             {
-                Name = "StateColumn",
+                Name = StateColumnName,
                 HeaderText = "Состояние",
-                DataPropertyName = nameof(ParameterDefinition.State),
                 ReadOnly = true
             });
 
@@ -609,9 +609,6 @@ namespace CanAnalizer
                 ReadOnly = true
             });
 
-            // Чекбоксы по умолчанию коммитят значение в объект только когда фокус
-            // покидает ячейку. Чтобы IsInvestigation/IsHide обновлялись сразу по клику,
-            // принудительно завершаем редактирование ячейки в момент её изменения.
             _ParamDefGrid.CurrentCellDirtyStateChanged += (_, _) =>
             {
                 if (_ParamDefGrid.CurrentCell is DataGridViewCheckBoxCell && _ParamDefGrid.IsCurrentCellDirty)
@@ -633,6 +630,9 @@ namespace CanAnalizer
                 row.Cells[BitLengthColumnName].Value = pd.Kind == ParameterKind.Numeric
                     ? $"{pd.BitLength} ({pd.BitFrom}-{pd.BitTo})"
                     : "";
+
+                row.Cells[NameColumnName].Value = pd.GetName();
+                row.Cells[StateColumnName].Value = pd.GetState();
             }
         }
 

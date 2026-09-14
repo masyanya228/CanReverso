@@ -21,10 +21,10 @@ public class LogListView : Control
         lock (_dataLock) return _logs[index];
     }
 
-    private readonly List<int> _knownIndices = [];
-    private readonly List<int> _investigationIndices = [];
-    private readonly List<int> _reviewIndices = [];
-    private readonly List<int> _unknownIndices = [];
+    public readonly List<int> _knownIndices = [];
+    public readonly List<int> _investigationIndices = [];
+    public readonly List<int> _reviewIndices = [];
+    public readonly List<int> _unknownIndices = [];
 
     private List<int> _activeIndices = [];
     private bool _showKnown = true, _showInvestigation, _showReview, _showUnknown;

@@ -2,8 +2,6 @@ using CanAnalizer.Logging;
 
 namespace CanAnalizer.UI;
 
-// Хост-контрол: 5 чекбоксов сверху (4 фильтра + автоперемотка) + список + скроллбар.
-// Хранение логов и вся тяжёлая логика (индексация, виртуализация, поиск по времени) - в LogListView.
 public class LogViewerControl : UserControl
 {
     private readonly CheckBox _knownCheck = new() { Text = "Известные", Checked = true, AutoSize = true };
@@ -60,19 +58,27 @@ public class LogViewerControl : UserControl
 
     public Log? SelectedLog => _listView.SelectedLog;
 
-    // ===================== Точки входа для внешнего кода =====================
-    // Могут вызываться из любого потока - LogListView сам переносит работу
-    // с UI-структурами на UI-поток через Invoke.
-
-    public void AddDefined(ParameterDefinition parameter, TimeSpan time) =>
+    public void AddDefined(ParameterDefinition parameter, TimeSpan time)
+    {
         _listView.AddDefined(parameter, time);
+        _knownCheck.Text = $"Известные ({_listView._knownIndices.Count})";
+    }
 
-    public void AddInvestigation(ParameterDefinition parameter, TimeSpan time) =>
+    public void AddInvestigation(ParameterDefinition parameter, TimeSpan time)
+    {
         _listView.AddInvestigation(parameter, time);
+        _investigationCheck.Text = $"Наблюдение ({_listView._investigationIndices.Count})";
+    }
 
-    public void AddUndefinedEnumState(ParameterDefinition parameter, TimeSpan time) =>
+    public void AddUndefinedEnumState(ParameterDefinition parameter, TimeSpan time)
+    {
         _listView.AddUndefinedEnumState(parameter, time);
+        _reviewCheck.Text = $"Пересмотр ({_listView._reviewIndices.Count})";
+    }
 
-    public void AddUndefined(DataPointer dataPointer, byte state, TimeSpan time) =>
+    public void AddUndefined(DataPointer dataPointer, byte state, TimeSpan time)
+    {
         _listView.AddUndefined(dataPointer, state, time);
+        _unknownCheck.Text = $"Неизвестные ({_listView._unknownIndices.Count})";
+    }
 }

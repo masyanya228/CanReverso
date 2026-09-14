@@ -1,4 +1,5 @@
-﻿using CanAnalizer.Entities;
+﻿using CanAnalizer.Definition;
+using CanAnalizer.Entities;
 using CanAnalizer.Extentions;
 
 namespace CanAnalizer.UI;
@@ -27,6 +28,14 @@ public class ParameterDefinitionForm : Form
     private Button _saveAndStay;
     private CheckBox checkBox1;
     private ComboBox _ConvSign;
+    private CheckBox checkBox2;
+    private ComboBox _enumName;
+    private NumericUpDown _enumVal;
+    private Button _enumDel;
+    private Button _enumSave;
+    private ComboBox _enumNewStates;
+    private Label label1;
+    private Panel panel1;
     private static readonly string[] CommonUnits =
             ["об/мин", "км/ч", "°", "%", "В", "А", "°C", "кПа", "л", "Н·м"];
 
@@ -237,7 +246,17 @@ public class ParameterDefinitionForm : Form
         chBInvestigation = new CheckBox();
         _saveAndStay = new Button();
         checkBox1 = new CheckBox();
+        checkBox2 = new CheckBox();
+        _enumName = new ComboBox();
+        _enumVal = new NumericUpDown();
+        _enumDel = new Button();
+        _enumSave = new Button();
+        _enumNewStates = new ComboBox();
+        label1 = new Label();
+        panel1 = new Panel();
         _numericPanel.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)_enumVal).BeginInit();
+        panel1.SuspendLayout();
         SuspendLayout();
         // 
         // _rbFlag
@@ -389,9 +408,94 @@ public class ParameterDefinitionForm : Form
         checkBox1.UseVisualStyleBackColor = true;
         checkBox1.CheckedChanged += checkBox1_CheckedChanged;
         // 
+        // checkBox2
+        // 
+        checkBox2.AutoSize = true;
+        checkBox2.Location = new Point(258, 79);
+        checkBox2.Name = "checkBox2";
+        checkBox2.Size = new Size(107, 19);
+        checkBox2.TabIndex = 12;
+        checkBox2.Text = "Перечисление";
+        checkBox2.UseVisualStyleBackColor = true;
+        checkBox2.CheckedChanged += checkBox2_CheckedChanged;
+        // 
+        // _enumName
+        // 
+        _enumName.FormattingEnabled = true;
+        _enumName.Location = new Point(7, 35);
+        _enumName.Name = "_enumName";
+        _enumName.Size = new Size(90, 23);
+        _enumName.TabIndex = 13;
+        _enumName.SelectedIndexChanged += _enumName_SelectedIndexChanged;
+        // 
+        // _enumVal
+        // 
+        _enumVal.Location = new Point(103, 35);
+        _enumVal.Maximum = new decimal(new int[] { 1874919423, 2328306, 0, 0 });
+        _enumVal.Minimum = new decimal(new int[] { -1530494977, 232830, 0, int.MinValue });
+        _enumVal.Name = "_enumVal";
+        _enumVal.Size = new Size(69, 23);
+        _enumVal.TabIndex = 14;
+        _enumVal.ThousandsSeparator = true;
+        // 
+        // _enumDel
+        // 
+        _enumDel.BackColor = Color.FromArgb(255, 128, 128);
+        _enumDel.Location = new Point(149, 64);
+        _enumDel.Name = "_enumDel";
+        _enumDel.Size = new Size(23, 23);
+        _enumDel.TabIndex = 15;
+        _enumDel.Text = "X";
+        _enumDel.UseVisualStyleBackColor = false;
+        // 
+        // _enumSave
+        // 
+        _enumSave.BackColor = Color.FromArgb(128, 255, 128);
+        _enumSave.Location = new Point(120, 64);
+        _enumSave.Name = "_enumSave";
+        _enumSave.Size = new Size(23, 23);
+        _enumSave.TabIndex = 16;
+        _enumSave.Text = "+";
+        _enumSave.UseVisualStyleBackColor = false;
+        _enumSave.Click += _enumSave_Click;
+        // 
+        // _enumNewStates
+        // 
+        _enumNewStates.FormattingEnabled = true;
+        _enumNewStates.Location = new Point(103, 6);
+        _enumNewStates.Name = "_enumNewStates";
+        _enumNewStates.Size = new Size(69, 23);
+        _enumNewStates.TabIndex = 17;
+        _enumNewStates.SelectedIndexChanged += _enumNewStates_SelectedIndexChanged;
+        // 
+        // label1
+        // 
+        label1.AutoSize = true;
+        label1.Location = new Point(7, 9);
+        label1.Name = "label1";
+        label1.Size = new Size(90, 15);
+        label1.TabIndex = 18;
+        label1.Text = "Новые из лога:";
+        // 
+        // panel1
+        // 
+        panel1.Controls.Add(label1);
+        panel1.Controls.Add(_enumName);
+        panel1.Controls.Add(_enumNewStates);
+        panel1.Controls.Add(_enumVal);
+        panel1.Controls.Add(_enumSave);
+        panel1.Controls.Add(_enumDel);
+        panel1.Enabled = false;
+        panel1.Location = new Point(258, 104);
+        panel1.Name = "panel1";
+        panel1.Size = new Size(179, 94);
+        panel1.TabIndex = 19;
+        // 
         // ParameterDefinitionForm
         // 
-        ClientSize = new Size(252, 607);
+        ClientSize = new Size(486, 607);
+        Controls.Add(panel1);
+        Controls.Add(checkBox2);
         Controls.Add(checkBox1);
         Controls.Add(_saveAndStay);
         Controls.Add(chBInvestigation);
@@ -408,6 +512,9 @@ public class ParameterDefinitionForm : Form
         Name = "ParameterDefinitionForm";
         Shown += ParameterDefinitionForm_Shown;
         _numericPanel.ResumeLayout(false);
+        ((System.ComponentModel.ISupportInitialize)_enumVal).EndInit();
+        panel1.ResumeLayout(false);
+        panel1.PerformLayout();
         ResumeLayout(false);
         PerformLayout();
     }
@@ -475,5 +582,77 @@ public class ParameterDefinitionForm : Form
     private void _saveBtn_Click(object sender, EventArgs e)
     {
         OnSave();
+    }
+
+    private void checkBox2_CheckedChanged(object sender, EventArgs e)
+    {
+        panel1.Enabled = checkBox2.Checked;
+        PopulateEnumValues();
+    }
+
+    private void PopulateEnumValues()
+    {
+        _enumVal.Value = 0;
+
+        _enumNewStates.Items.Clear();
+        var uniqVals = new HashSet<int>();
+        foreach (var item in _selectedCanId.UniqPayloads)
+        {
+            var val = item.Data.GetBits(_parameterToEdit.BitFrom, _parameterToEdit.BitLength, _parameterToEdit.ConversionOrder!.Value, _parameterToEdit.ConversionSign!.Value);
+            uniqVals.Add(val);
+        }
+        uniqVals = uniqVals.Except(_parameterToEdit.EnumStatesInfo?.EnumValues?.Keys?.ToArray() ?? []).ToHashSet();
+        foreach (var val in uniqVals)
+            _enumNewStates.Items.Add(val);
+
+
+        _enumName.Items.Clear();
+        if (_parameterToEdit.EnumStatesInfo is not null)
+        {
+            foreach (var val in _parameterToEdit.EnumStatesInfo!.EnumValues.Values)
+                _enumName.Items.Add(val);
+        }
+        _enumName.SelectedIndex = -1;
+    }
+
+    private void _enumNewStates_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        _enumVal.Value = (int)_enumNewStates.SelectedItem;
+    }
+
+    private void _enumName_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        if (_enumName.SelectedIndex < 0)
+            return;
+        _enumVal.Value = _parameterToEdit.EnumStatesInfo.GetValByName(_enumName.Text);
+    }
+
+    private void _enumSave_Click(object sender, EventArgs e)
+    {
+        if (_enumName.Items.Contains(_enumName.Text))
+        {
+
+        }
+        if (_parameterToEdit.EnumStatesInfo is null)
+        {
+            if (MessageBox.Show("Изменить число на перечисление?", "Внимание", MessageBoxButtons.YesNo) == DialogResult.Yes)
+            {
+                _parameterToEdit.EnumStatesInfo = new EnumStates()
+                {
+                    OverrideName = "Test" + _parameterToEdit.Name
+                };
+            }
+            else
+            {
+                return;
+            }
+        }
+        if (_parameterToEdit.EnumStatesInfo.IsSame((int)_enumVal.Value, _enumName.Text))
+        {
+            MessageBox.Show("Такое значение уже есть");
+            return;
+        }
+        _parameterToEdit.EnumStatesInfo.AddOrEdit((int)_enumVal.Value, _enumName.Text);
+        PopulateEnumValues();
     }
 }
