@@ -129,7 +129,7 @@
     "IsHide": false,
     "IsInvestigation": false,
     "IdKey": "101S",
-    "BitFrom": 56,
+    "BitFrom": 57,
     "BitTo": 59
   },
   {
@@ -278,13 +278,22 @@
   },
   {
     "Id": "7c495b7b-a277-4e23-9818-80a119bafd6e",
-    "Name": "107 - 7",
+    "Name": "Фары",
     "Kind": 1,
-    "ConversionSign": 0,
+    "ConversionSign": 1,
     "ConversionOrder": 0,
     "Unit": "",
     "IsHide": false,
     "IsInvestigation": true,
+    "EnumStatesInfo": {
+      "OverrideName": "Test107 - 7",
+      "EnumValues": {
+        "0": "выкл.",
+        "2": "Ближний",
+        "1": "Габариты",
+        "3": "Авто"
+      }
+    },
     "IdKey": "107S",
     "BitFrom": 48,
     "BitTo": 49
@@ -311,13 +320,21 @@
   },
   {
     "Id": "5d621208-82b2-4c67-8c20-86039875398d",
-    "Name": "141 - 1",
+    "Name": "Комфортное положение сидения",
     "Kind": 1,
     "ConversionSign": 1,
     "ConversionOrder": 0,
     "Unit": "",
     "IsHide": false,
     "IsInvestigation": true,
+    "EnumStatesInfo": {
+      "OverrideName": "TestКомфортное положение сидения",
+      "EnumValues": {
+        "1": "выкл.",
+        "2": "Норм",
+        "3": "Широко"
+      }
+    },
     "IdKey": "141S",
     "BitFrom": 2,
     "BitTo": 3
@@ -367,10 +384,10 @@
   },
   {
     "Id": "1dcf47e5-0040-47d4-a92f-e8d356d48f2c",
-    "Name": "189 - частое",
+    "Name": "Autohold",
     "Kind": 0,
     "IsHide": false,
-    "IsInvestigation": true,
+    "IsInvestigation": false,
     "IdKey": "189S",
     "BitFrom": 33,
     "BitTo": 33
@@ -390,10 +407,10 @@
   },
   {
     "Id": "8ce7b138-73b6-436d-bf62-18d20ec2e509",
-    "Name": "189 - 2",
+    "Name": "Ручник",
     "Kind": 0,
     "IsHide": false,
-    "IsInvestigation": true,
+    "IsInvestigation": false,
     "IdKey": "189S",
     "BitFrom": 15,
     "BitTo": 15
@@ -466,7 +483,7 @@
   },
   {
     "Id": "f30ea6b0-5629-4587-9646-bcf05491cca1",
-    "Name": "40 - 1 редкое",
+    "Name": "Память взаимодействие",
     "Kind": 0,
     "IsHide": false,
     "IsInvestigation": true,
@@ -476,16 +493,13 @@
   },
   {
     "Id": "4f943f3e-1f95-4098-a895-918060d945dc",
-    "Name": "40 - 2 редкое",
-    "Kind": 1,
-    "ConversionSign": 0,
-    "ConversionOrder": 0,
-    "Unit": "",
+    "Name": "Память 1",
+    "Kind": 0,
     "IsHide": false,
     "IsInvestigation": true,
     "IdKey": "040S",
-    "BitFrom": 8,
-    "BitTo": 13
+    "BitFrom": 11,
+    "BitTo": 11
   },
   {
     "Id": "7a9cc4c3-28d2-41fb-b867-837a61f433c8",
@@ -606,15 +620,12 @@
   },
   {
     "Id": "e543b4e5-a69c-40e0-9029-caea57ed7286",
-    "Name": "588 - 7 редкое",
-    "Kind": 1,
-    "ConversionSign": 1,
-    "ConversionOrder": 0,
-    "Unit": "",
+    "Name": "588-7 редкое",
+    "Kind": 0,
     "IsHide": false,
     "IsInvestigation": true,
     "IdKey": "588S",
-    "BitFrom": 51,
+    "BitFrom": 52,
     "BitTo": 52
   },
   {
@@ -658,7 +669,7 @@
   },
   {
     "Id": "a0f2409e-e982-4c7a-a80c-dd5fd702ea39",
-    "Name": "88 - 4 редкое",
+    "Name": "Когда ковыряемся в БК?",
     "Kind": 0,
     "IsHide": false,
     "IsInvestigation": true,
@@ -746,5 +757,464 @@
     "IdKey": "107S",
     "BitFrom": 58,
     "BitTo": 59
+  },
+  {
+    "Id": "faf30a0f-f487-4cbd-a56c-49429cc2cc5e",
+    "Name": "Память 2",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "040S",
+    "BitFrom": 12,
+    "BitTo": 12
+  },
+  {
+    "Id": "034fe92d-0b23-42bf-af6d-729ac0c35b89",
+    "Name": "Память отмена",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "040S",
+    "BitFrom": 13,
+    "BitTo": 13
+  },
+  {
+    "Id": "92d95672-2a9f-4ab7-86dc-77305f608a08",
+    "Name": "Память SET",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "040S",
+    "BitFrom": 8,
+    "BitTo": 8
+  },
+  {
+    "Id": "4ef580b1-a3a3-4b0b-9cec-32e7cc29abb8",
+    "Name": "Память SAVE 2",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "040S",
+    "BitFrom": 10,
+    "BitTo": 10
+  },
+  {
+    "Id": "bcb877f7-0640-4f37-9bac-e97d4de0c2f7",
+    "Name": "Память SAVE 1",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "040S",
+    "BitFrom": 9,
+    "BitTo": 9
+  },
+  {
+    "Id": "ec884a15-4c41-466e-bc2f-ba44e0be9959",
+    "Name": "ЦЗ 6",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "168S",
+    "BitFrom": 42,
+    "BitTo": 42
+  },
+  {
+    "Id": "f6507d82-4eb0-43f7-98dc-4543fbff3789",
+    "Name": "ЦЗ 1",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "168S",
+    "BitFrom": 4,
+    "BitTo": 4
+  },
+  {
+    "Id": "1d65eecc-d0fa-4bf9-99fa-336c09f78f2d",
+    "Name": "ЦЗ 3",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "168S",
+    "BitFrom": 21,
+    "BitTo": 21
+  },
+  {
+    "Id": "e51fb70b-0be5-4e37-a86c-aede5eec778a",
+    "Name": "ЦЗ 5",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "168S",
+    "BitFrom": 39,
+    "BitTo": 39
+  },
+  {
+    "Id": "c1712e67-7415-4517-b693-dd492155fb1f",
+    "Name": "Водительская дверь",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "168S",
+    "BitFrom": 17,
+    "BitTo": 17
+  },
+  {
+    "Id": "e3649f03-efe8-4e41-a5bf-cf46576abfbf",
+    "Name": "Ремень пассажира",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "168S",
+    "BitFrom": 3,
+    "BitTo": 3
+  },
+  {
+    "Id": "23d0c24c-8dbe-4359-b515-0eba4674dde3",
+    "Name": "Ремень водителя",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "168S",
+    "BitFrom": 20,
+    "BitTo": 20
+  },
+  {
+    "Id": "88b6c683-e92a-42ff-a803-8cef9c0e77af",
+    "Name": "Пассажирское кресло занято",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "168S",
+    "BitFrom": 49,
+    "BitTo": 49
+  },
+  {
+    "Id": "2fabdad2-314f-4585-a47f-f597677eecbe",
+    "Name": "088 - всегда 0",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "088S",
+    "BitFrom": 26,
+    "BitTo": 26
+  },
+  {
+    "Id": "40749e79-bb85-43db-b491-b1eba723ec67",
+    "Name": "089 - всегда 0",
+    "Kind": 1,
+    "ConversionSign": 1,
+    "ConversionOrder": 0,
+    "Unit": "",
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "089S",
+    "BitFrom": 17,
+    "BitTo": 18
+  },
+  {
+    "Id": "263cfe2a-4aa4-40f4-9158-287c2a65acf7",
+    "Name": "100-1",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "100S",
+    "BitFrom": 0,
+    "BitTo": 0
+  },
+  {
+    "Id": "fc58c6b1-8cdb-44bb-bd2e-de8171a856a2",
+    "Name": "100-1 число",
+    "Kind": 1,
+    "ConversionSign": 1,
+    "ConversionOrder": 0,
+    "Unit": "",
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "100S",
+    "BitFrom": 3,
+    "BitTo": 6
+  },
+  {
+    "Id": "37ba04fb-52cb-4f19-8dc9-8db93be296cd",
+    "Name": "100-2 всегда 1",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "100S",
+    "BitFrom": 13,
+    "BitTo": 13
+  },
+  {
+    "Id": "4caa56d5-f50c-4786-ac0a-f0d2de060718",
+    "Name": "100-3",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "100S",
+    "BitFrom": 20,
+    "BitTo": 20
+  },
+  {
+    "Id": "7a5e06aa-fa27-4fa4-b67a-eba631112d99",
+    "Name": "100-4",
+    "Kind": 1,
+    "ConversionSign": 1,
+    "ConversionOrder": 0,
+    "Unit": "",
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "100S",
+    "BitFrom": 24,
+    "BitTo": 28
+  },
+  {
+    "Id": "25e407c4-6d58-4edd-8b07-c624a7d2df4d",
+    "Name": "100-6 всегда 1",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "100S",
+    "BitFrom": 45,
+    "BitTo": 45
+  },
+  {
+    "Id": "316167bd-6f04-4b95-a021-6806f5b72380",
+    "Name": "100-7 всегда 1",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "100S",
+    "BitFrom": 48,
+    "BitTo": 48
+  },
+  {
+    "Id": "47f5f25b-b557-4d20-9989-379132edcd27",
+    "Name": "101-1",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "101S",
+    "BitFrom": 2,
+    "BitTo": 2
+  },
+  {
+    "Id": "7521c03d-78d2-46d0-8822-0c50e226e952",
+    "Name": "101-1 всегда 1",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "101S",
+    "BitFrom": 3,
+    "BitTo": 3
+  },
+  {
+    "Id": "5d9704d4-bea5-4c41-8b9b-3599f5ff72b5",
+    "Name": "101-1 частое",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "101S",
+    "BitFrom": 5,
+    "BitTo": 5
+  },
+  {
+    "Id": "21ab7747-c0ab-424b-a0f5-cc41ffcb4ad1",
+    "Name": "101-7 редкое",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "101S",
+    "BitFrom": 48,
+    "BitTo": 48
+  },
+  {
+    "Id": "ad209bab-01c3-4359-8df0-f432e395e8b6",
+    "Name": "101-7 редкое2",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "101S",
+    "BitFrom": 50,
+    "BitTo": 50
+  },
+  {
+    "Id": "06668506-07dc-40c5-8f16-b2a4c858561d",
+    "Name": "101-7 редкое3",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "101S",
+    "BitFrom": 53,
+    "BitTo": 53
+  },
+  {
+    "Id": "cff38c98-d301-4c97-a267-afe152b5834f",
+    "Name": "102-2 редкое",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "102S",
+    "BitFrom": 9,
+    "BitTo": 9
+  },
+  {
+    "Id": "e835eb61-4f60-4839-a588-8c5ccfde5ef1",
+    "Name": "ПТФ перед",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "102S",
+    "BitFrom": 11,
+    "BitTo": 11
+  },
+  {
+    "Id": "b629be54-07b0-4968-97d1-98383e56748e",
+    "Name": "102-2 редкое2",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "102S",
+    "BitFrom": 14,
+    "BitTo": 14
+  },
+  {
+    "Id": "fc4f6f4b-1183-407c-b409-5830ca0c8aa4",
+    "Name": "102-3 частое",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "102S",
+    "BitFrom": 16,
+    "BitTo": 16
+  },
+  {
+    "Id": "b4877a0d-480c-4c6a-a486-1df5ae0229fa",
+    "Name": "102-3 всегда 0",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "102S",
+    "BitFrom": 17,
+    "BitTo": 17
+  },
+  {
+    "Id": "f1883a6c-0f42-4f15-959a-8ae720465473",
+    "Name": "102-3 всегда 1",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "102S",
+    "BitFrom": 18,
+    "BitTo": 18
+  },
+  {
+    "Id": "82648850-5eaf-4db6-a597-20d2c94324a3",
+    "Name": "102-3 редкое",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "102S",
+    "BitFrom": 21,
+    "BitTo": 21
+  },
+  {
+    "Id": "5263f14b-0c86-4540-bdad-ce2e86c77b90",
+    "Name": "102-3 частое",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "102S",
+    "BitFrom": 22,
+    "BitTo": 22
+  },
+  {
+    "Id": "fc107c0f-9eb8-43e6-a9d7-c064ed8768bb",
+    "Name": "102-5 редкое",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "102S",
+    "BitFrom": 37,
+    "BitTo": 37
+  },
+  {
+    "Id": "51bd0806-43cd-41d3-ab3c-a8db354c8d09",
+    "Name": "104-2 частое",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "104S",
+    "BitFrom": 9,
+    "BitTo": 9
+  },
+  {
+    "Id": "ec2b4b56-9526-4e90-a25e-325e83d9f492",
+    "Name": "104-2 частое2",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "104S",
+    "BitFrom": 15,
+    "BitTo": 15
+  },
+  {
+    "Id": "4e1bd469-c58e-4cdf-8cbc-7be9c4243f95",
+    "Name": "104-6 частое",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "104S",
+    "BitFrom": 42,
+    "BitTo": 42
+  },
+  {
+    "Id": "224bd998-1fc6-43f1-9136-979a9d96f6ab",
+    "Name": "104-6 редкое",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "104S",
+    "BitFrom": 43,
+    "BitTo": 43
+  },
+  {
+    "Id": "400d2052-e299-451c-81c5-f4a3426d8822",
+    "Name": "104-6 редкое2",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "104S",
+    "BitFrom": 44,
+    "BitTo": 44
+  },
+  {
+    "Id": "82a3748a-d82a-4d64-b8d4-0c314fbdc45f",
+    "Name": "104-6 частое",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "104S",
+    "BitFrom": 45,
+    "BitTo": 45
+  },
+  {
+    "Id": "a4e3507d-790d-4257-91f9-787cdb638394",
+    "Name": "104-6 редкое3",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "104S",
+    "BitFrom": 46,
+    "BitTo": 46
+  },
+  {
+    "Id": "c310f938-04b3-4cdc-9434-415afc9da161",
+    "Name": "Сильное нажатие на тормоз?",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "588S",
+    "BitFrom": 51,
+    "BitTo": 51
   }
 ]
