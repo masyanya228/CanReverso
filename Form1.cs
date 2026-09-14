@@ -38,7 +38,6 @@ namespace CanAnalizer
         public Form1()
         {
             InitializeComponent();
-            _grid.DataSource = _gridBinding;
 
             _refreshTimer.Start();
             _lockTimer.Start();
@@ -54,6 +53,7 @@ namespace CanAnalizer
             BitStatesInfo = DBExtentions.ReadFromFile<BitStates>("BitStates.json");
             Text += " " + ParameterDefinitions.Where(x => !x.IsInvestigation).Sum(x => x.BitLength) * 100 / BitStatesInfo.Changed.Count + "%";
 
+            SetupGrid();
             SetupParamDefGrid();
             //var filtered = CsvTraceParser.LoadAndDeduplicate(@"C:\Users\marse\Downloads\SavvyCAN_CIBuild\SavvyCAN-Windows_x64\stableLog_RoadToChilling.csv");
             //CsvTraceParser.WriteToFile(@"logs\trace_dedup.txt", filtered);
@@ -84,8 +84,13 @@ namespace CanAnalizer
         {
             if (e.RowIndex < 0)
                 return;
-            var selected = _gridBinding[e.RowIndex] as DisplayRow;
-            OpenParameterDefinitionDialog(_dataBag.IdsByKey[selected.Id + "S"]);
+
+            var row = _grid.Rows[e.RowIndex];
+            string idHex = (string)row.Cells["Id"].Value;
+            string type = (string)row.Cells["Type"].Value; // "Std" или "Ext"
+            string key = idHex + (type == "Ext" ? "E" : "S");
+
+            OpenParameterDefinitionDialog(_dataBag.IdsByKey[key]);
         }
 
         private void OpenCsvPlaybackDialog()
@@ -311,20 +316,39 @@ namespace CanAnalizer
 
         private record DisplayRow(string Id, string Type, int RatePerSec, ulong TotalCount, int UniqCount, string LastData);
 
+
+        private void SetupGrid()
+        {
+            _grid.AutoGenerateColumns = false;
+            _grid.Columns.Clear();
+            _grid.Columns.Add(new DataGridViewTextBoxColumn { Name = "Id", HeaderText = "ID", ReadOnly = true });
+            _grid.Columns.Add(new DataGridViewTextBoxColumn { Name = "Type", HeaderText = "Тип", ReadOnly = true });
+            _grid.Columns.Add(new DataGridViewTextBoxColumn { Name = "Rate", HeaderText = "msg/sec", ReadOnly = true });
+            _grid.Columns.Add(new DataGridViewTextBoxColumn { Name = "Total", HeaderText = "Всего", ReadOnly = true });
+            _grid.Columns.Add(new DataGridViewTextBoxColumn { Name = "Uniq", HeaderText = "Уникальных", ReadOnly = true });
+            _grid.Columns.Add(new DataGridViewTextBoxColumn { Name = "Last", HeaderText = "Последний payload", ReadOnly = true });
+        }
+
         private void RefreshGrid()
         {
-            var rows = _dataBag.IdsByKey.Values
-                .OrderBy(c => c.IdHex)
-                .Select(c => new DisplayRow(
-                    c.IdHex,
-                    c.Type,
-                    c.AmountPerSec,
-                    (ulong)c.UniqPayloads.Sum(p => (long)p.Amount),
-                    c.UniqPayloads.Count,
-                    c.LastPayload != null ? Convert.ToHexString(c.LastPayload.Data) : ""))
-                .ToList();
+            var canIds = _dataBag.IdsByKey.Values.OrderBy(c => c.IdHex).ToList();
 
-            _gridBinding.DataSource = rows;
+            for (int i = 0; i < canIds.Count; i++)
+            {
+                if (i >= _grid.Rows.Count) _grid.Rows.Add();
+                var row = _grid.Rows[i];
+                var c = canIds[i];
+
+                row.Cells["Id"].Value = c.IdHex;
+                row.Cells["Type"].Value = c.Type;
+                row.Cells["Rate"].Value = c.AmountPerSec;
+                row.Cells["Total"].Value = c.UniqPayloads.Sum(p => (long)p.Amount);
+                row.Cells["Uniq"].Value = c.UniqPayloads.Count;
+                row.Cells["Last"].Value = c.LastPayload != null ? Convert.ToHexString(c.LastPayload.Data) : "";
+            }
+
+            while (_grid.Rows.Count > canIds.Count)
+                _grid.Rows.RemoveAt(_grid.Rows.Count - 1);
 
             RefreshParamDefGrid();
         }
@@ -545,8 +569,6 @@ namespace CanAnalizer
 
 
         private const string BitLengthColumnName = "BitRange";
-        private const string NameColumnName = "Name";
-        private const string StateColumnName = "State";
         private void SetupParamDefGrid()
         {
             _ParamDefGrid.AutoGenerateColumns = false;
@@ -556,58 +578,13 @@ namespace CanAnalizer
             _ParamDefGrid.RowHeadersVisible = false;
             _ParamDefGrid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
 
-            _ParamDefGrid.Columns.Add(new DataGridViewTextBoxColumn
-            {
-                Name = NameColumnName,
-                HeaderText = "Название",
-                ReadOnly = true
-            });
-
-            _ParamDefGrid.Columns.Add(new DataGridViewTextBoxColumn
-            {
-                Name = StateColumnName,
-                HeaderText = "Состояние",
-                ReadOnly = true
-            });
-
-            _ParamDefGrid.Columns.Add(new DataGridViewCheckBoxColumn
-            {
-                Name = "IsInvestigationColumn",
-                HeaderText = "Наблюдение",
-                DataPropertyName = nameof(ParameterDefinition.IsInvestigation),
-                ReadOnly = false
-            });
-
-            _ParamDefGrid.Columns.Add(new DataGridViewCheckBoxColumn
-            {
-                Name = "IsHideColumn",
-                HeaderText = "Скрыт",
-                DataPropertyName = nameof(ParameterDefinition.IsHide),
-                ReadOnly = false
-            });
-
-            _ParamDefGrid.Columns.Add(new DataGridViewTextBoxColumn
-            {
-                Name = "IdKeyColumn",
-                HeaderText = "ID",
-                DataPropertyName = nameof(ParameterDefinition.IdKey),
-                ReadOnly = true
-            });
-
-            _ParamDefGrid.Columns.Add(new DataGridViewTextBoxColumn
-            {
-                Name = "BitFromColumn",
-                HeaderText = "Бит",
-                DataPropertyName = nameof(ParameterDefinition.BitFrom),
-                ReadOnly = true
-            });
-
-            _ParamDefGrid.Columns.Add(new DataGridViewTextBoxColumn
-            {
-                Name = BitLengthColumnName,
-                HeaderText = "Длина (диапазон)",
-                ReadOnly = true
-            });
+            _ParamDefGrid.Columns.Add(new DataGridViewTextBoxColumn { Name = "NameColumn", HeaderText = "Название", ReadOnly = true });
+            _ParamDefGrid.Columns.Add(new DataGridViewTextBoxColumn { Name = "StateColumn", HeaderText = "Состояние", ReadOnly = true });
+            _ParamDefGrid.Columns.Add(new DataGridViewCheckBoxColumn { Name = "IsInvestigationColumn", HeaderText = "Наблюдение" });
+            _ParamDefGrid.Columns.Add(new DataGridViewCheckBoxColumn { Name = "IsHideColumn", HeaderText = "Скрыт" });
+            _ParamDefGrid.Columns.Add(new DataGridViewTextBoxColumn { Name = "IdKeyColumn", HeaderText = "ID", ReadOnly = true });
+            _ParamDefGrid.Columns.Add(new DataGridViewTextBoxColumn { Name = "BitFromColumn", HeaderText = "Бит", ReadOnly = true });
+            _ParamDefGrid.Columns.Add(new DataGridViewTextBoxColumn { Name = BitLengthColumnName, HeaderText = "Длина (диапазон)", ReadOnly = true });
 
             _ParamDefGrid.CurrentCellDirtyStateChanged += (_, _) =>
             {
@@ -615,25 +592,40 @@ namespace CanAnalizer
                     _ParamDefGrid.CommitEdit(DataGridViewDataErrorContexts.Commit);
             };
 
-            _ParamDefGrid.DataSource = _paramDefBinding;
-            _paramDefBinding.DataSource = ParameterDefinitions.OrderBy(x => x.BitFrom).OrderBy(x => x.IdKey).ToArray();
+            _ParamDefGrid.CellValueChanged += (_, e) =>
+            {
+                if (e.RowIndex < 0 || e.RowIndex >= ParameterDefinitions.Count) return;
+                var pd = ParameterDefinitions[e.RowIndex];
+                var cell = _ParamDefGrid.Rows[e.RowIndex].Cells[e.ColumnIndex];
+
+                if (cell.OwningColumn.Name == "IsInvestigationColumn")
+                    pd.IsInvestigation = cell.Value is true;
+                else if (cell.OwningColumn.Name == "IsHideColumn")
+                    pd.IsHide = cell.Value is true;
+            };
         }
 
         private void RefreshParamDefGrid()
         {
-            _paramDefBinding.ResetBindings(false);
-
-            foreach (DataGridViewRow row in _ParamDefGrid.Rows)
+            for (int i = 0; i < ParameterDefinitions.Count; i++)
             {
-                if (row.DataBoundItem is not ParameterDefinition pd) continue;
+                if (i >= _ParamDefGrid.Rows.Count) _ParamDefGrid.Rows.Add();
+                var row = _ParamDefGrid.Rows[i];
+                var pd = ParameterDefinitions[i];
 
+                row.Cells["NameColumn"].Value = pd.GetName();
+                row.Cells["StateColumn"].Value = pd.GetState();
+                row.Cells["IsInvestigationColumn"].Value = pd.IsInvestigation;
+                row.Cells["IsHideColumn"].Value = pd.IsHide;
+                row.Cells["IdKeyColumn"].Value = pd.IdKey;
+                row.Cells["BitFromColumn"].Value = pd.BitFrom;
                 row.Cells[BitLengthColumnName].Value = pd.Kind == ParameterKind.Numeric
                     ? $"{pd.BitLength} ({pd.BitFrom}-{pd.BitTo})"
                     : "";
-
-                row.Cells[NameColumnName].Value = pd.GetName();
-                row.Cells[StateColumnName].Value = pd.GetState();
             }
+
+            while (_ParamDefGrid.Rows.Count > ParameterDefinitions.Count)
+                _ParamDefGrid.Rows.RemoveAt(_ParamDefGrid.Rows.Count - 1);
         }
 
         private void _ParamDefGrid_CellMouseDoubleClick(object sender, DataGridViewCellMouseEventArgs e)
