@@ -98,6 +98,8 @@ public class BitGridControl : Control
 
     public void SetSelection(int from, int to)
     {
+        if (SelectedFrom == from && SelectedTo == to)
+            return;
         SelectedFrom = from;
         SelectedTo = to;
         SelectionChanged?.Invoke(this, EventArgs.Empty);
