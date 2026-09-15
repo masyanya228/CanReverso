@@ -255,20 +255,17 @@
   },
   {
     "Id": "e54b80ac-ab9d-4cfc-9688-611b58768511",
-    "Name": "Тоже что-то важное",
-    "Kind": 1,
-    "ConversionSign": 1,
-    "ConversionOrder": 0,
-    "Unit": "",
+    "Name": "010-1",
+    "Kind": 0,
     "IsHide": false,
     "IsInvestigation": true,
     "IdKey": "010S",
-    "BitFrom": 0,
-    "BitTo": 15
+    "BitFrom": 1,
+    "BitTo": 1
   },
   {
     "Id": "df968769-3bb7-4a6e-8a7e-6125535cb5e4",
-    "Name": "Что-то уникальное",
+    "Name": "Люк приоткрыт",
     "Kind": 0,
     "IsHide": false,
     "IsInvestigation": true,
@@ -341,10 +338,10 @@
   },
   {
     "Id": "01de7586-180f-4333-8b61-253f31c5f59e",
-    "Name": "Тормоз?",
+    "Name": "Тормоз 2",
     "Kind": 0,
     "IsHide": false,
-    "IsInvestigation": true,
+    "IsInvestigation": false,
     "IdKey": "169S",
     "BitFrom": 8,
     "BitTo": 8
@@ -428,14 +425,11 @@
   {
     "Id": "dfed21e5-1973-4ab5-8bb2-75410865cf90",
     "Name": "18A - 7",
-    "Kind": 1,
-    "ConversionSign": 1,
-    "ConversionOrder": 0,
-    "Unit": "",
+    "Kind": 0,
     "IsHide": false,
     "IsInvestigation": true,
     "IdKey": "18AS",
-    "BitFrom": 48,
+    "BitFrom": 51,
     "BitTo": 51
   },
   {
@@ -450,16 +444,13 @@
   },
   {
     "Id": "8dbd40d9-e080-47fc-824f-ddcd223588ce",
-    "Name": "18A - 6",
-    "Kind": 1,
-    "ConversionSign": 1,
-    "ConversionOrder": 0,
-    "Unit": "",
+    "Name": "Пересечение полосы справа",
+    "Kind": 0,
     "IsHide": false,
     "IsInvestigation": true,
     "IdKey": "18AS",
     "BitFrom": 45,
-    "BitTo": 47
+    "BitTo": 45
   },
   {
     "Id": "33b23a86-7c6c-4f8e-9c37-45c0f7e5bedc",
@@ -830,13 +821,13 @@
   },
   {
     "Id": "1d65eecc-d0fa-4bf9-99fa-336c09f78f2d",
-    "Name": "ЦЗ 3",
+    "Name": "Дверь пассажирская",
     "Kind": 0,
     "IsHide": false,
     "IsInvestigation": true,
     "IdKey": "168S",
-    "BitFrom": 21,
-    "BitTo": 21
+    "BitFrom": 0,
+    "BitTo": 0
   },
   {
     "Id": "e51fb70b-0be5-4e37-a86c-aede5eec778a",
@@ -1211,10 +1202,163 @@
     "Id": "c310f938-04b3-4cdc-9434-415afc9da161",
     "Name": "Сильное нажатие на тормоз?",
     "Kind": 0,
-    "IsHide": false,
+    "IsHide": true,
     "IsInvestigation": true,
     "IdKey": "588S",
     "BitFrom": 51,
     "BitTo": 51
+  },
+  {
+    "Id": "39fde0a0-8c23-48ae-b3a6-c5340e5e606c",
+    "Name": "Аварийка",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "168S",
+    "BitFrom": 26,
+    "BitTo": 26
+  },
+  {
+    "Id": "787f194c-8e54-4ff8-8439-f7cb1a5663fc",
+    "Name": "Частичный ЦЗ",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "168S",
+    "BitFrom": 21,
+    "BitTo": 21
+  },
+  {
+    "Id": "5e28ad80-9da9-4e33-81ee-38d7357fad76",
+    "Name": "Пересечение полосы слева",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "18AS",
+    "BitFrom": 47,
+    "BitTo": 47
+  },
+  {
+    "Id": "cc687154-9dad-4714-b2a7-98ff785dd84b",
+    "Name": "169-2 частое",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "169S",
+    "BitFrom": 10,
+    "BitTo": 10
+  },
+  {
+    "Id": "c91c728f-069c-4a0a-bb99-4df3b1d97e26",
+    "Name": "169-2 редкое",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "169S",
+    "BitFrom": 11,
+    "BitTo": 11
+  },
+  {
+    "Id": "d43f59e1-bab1-42c8-95d8-899049f7ebed",
+    "Name": "18A-7",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "18AS",
+    "BitFrom": 48,
+    "BitTo": 48
+  },
+  {
+    "Id": "70137be1-be7f-4dca-b4cc-12ae78655876",
+    "Name": "Авто дальний",
+    "Kind": 1,
+    "ConversionSign": 1,
+    "ConversionOrder": 0,
+    "Unit": "",
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "18AS",
+    "BitFrom": 49,
+    "BitTo": 50
+  },
+  {
+    "Id": "678e9b1b-30db-466e-952e-7fd79e6c6e5e",
+    "Name": "Дверь лев. зад.",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "168S",
+    "BitFrom": 37,
+    "BitTo": 37
+  },
+  {
+    "Id": "b312eade-6e18-4694-a87b-5a8657ee1aca",
+    "Name": "Дверь прав. зад..",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "168S",
+    "BitFrom": 40,
+    "BitTo": 40
+  },
+  {
+    "Id": "8b2b5a2c-4c38-446e-97fc-b581eaa45707",
+    "Name": "Багажник полное открытие",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "168S",
+    "BitFrom": 55,
+    "BitTo": 55
+  },
+  {
+    "Id": "58b16fd3-7f7f-4ca5-818a-17d3b61090e9",
+    "Name": "Багажник частичное открытие",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "168S",
+    "BitFrom": 46,
+    "BitTo": 46
+  },
+  {
+    "Id": "8d9d5623-b808-49f1-b104-33d78d221b17",
+    "Name": "010-1 тоже",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": false,
+    "IdKey": "010S",
+    "BitFrom": 4,
+    "BitTo": 4
+  },
+  {
+    "Id": "a505f4f4-c57e-4ea3-b57b-a18aaf78e17e",
+    "Name": "010-1 частое",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "010S",
+    "BitFrom": 6,
+    "BitTo": 6
+  },
+  {
+    "Id": "ce9aa653-f39e-4f7d-a74c-1178ed92c806",
+    "Name": "010-2 частое",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "010S",
+    "BitFrom": 14,
+    "BitTo": 14
+  },
+  {
+    "Id": "b22504ff-427a-45a7-a9f1-4d6a736f2f38",
+    "Name": "Команда открытия багажника",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "010S",
+    "BitFrom": 10,
+    "BitTo": 10
   }
 ]
