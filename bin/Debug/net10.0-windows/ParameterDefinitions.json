@@ -93,13 +93,13 @@
     "EnumStatesInfo": {
       "OverrideName": "TestРежим КПП",
       "EnumValues": {
-        "8": "M",
-        "15": "OFF",
+        "0": "P",
         "5": "D",
         "6": "N",
         "7": "R",
-        "0": "P",
-        "12": "Paddle"
+        "8": "M",
+        "12": "Paddle",
+        "15": "OFF"
       }
     },
     "IdKey": "189S",
@@ -242,7 +242,7 @@
   },
   {
     "Id": "066df1c4-0a4d-4e4c-a80d-7819f4d69641",
-    "Name": "Что-то важное",
+    "Name": "Состояние на стоянке (0/1/2) [000.3]",
     "Kind": 1,
     "ConversionSign": 1,
     "ConversionOrder": 0,
@@ -255,7 +255,7 @@
   },
   {
     "Id": "e54b80ac-ab9d-4cfc-9688-611b58768511",
-    "Name": "010-1",
+    "Name": "Команда системы доступа? [010.1]",
     "Kind": 0,
     "IsHide": false,
     "IsInvestigation": true,
@@ -286,8 +286,8 @@
       "OverrideName": "Test107 - 7",
       "EnumValues": {
         "0": "выкл.",
-        "2": "Ближний",
         "1": "Габариты",
+        "2": "Ближний",
         "3": "Авто"
       }
     },
@@ -297,7 +297,7 @@
   },
   {
     "Id": "0dfdfb2f-f6b3-49c0-b9bc-2a177f5985b1",
-    "Name": "107 - 4",
+    "Name": "Автоматическое освещение? (102.9) [107.26]",
     "Kind": 0,
     "IsHide": false,
     "IsInvestigation": true,
@@ -348,7 +348,7 @@
   },
   {
     "Id": "b2913c38-ee7a-4178-99f2-ec2fe0234982",
-    "Name": "16A - 5 редкое",
+    "Name": "Редкое включение на стоянке [16A.39]",
     "Kind": 0,
     "IsHide": false,
     "IsInvestigation": true,
@@ -358,7 +358,7 @@
   },
   {
     "Id": "32fd5a87-f8dd-4a1f-a39d-60516894637a",
-    "Name": "16A - 5 постоянное",
+    "Name": "Готовность кузовного оборудования? [16A.38]",
     "Kind": 0,
     "IsHide": false,
     "IsInvestigation": true,
@@ -368,7 +368,7 @@
   },
   {
     "Id": "eac47ad2-8804-4f36-a482-a7178968feb1",
-    "Name": "188 - 1",
+    "Name": "Инициализация подсветки? [188.3]",
     "Kind": 1,
     "ConversionSign": 1,
     "ConversionOrder": 0,
@@ -381,7 +381,7 @@
   },
   {
     "Id": "1dcf47e5-0040-47d4-a92f-e8d356d48f2c",
-    "Name": "Autohold",
+    "Name": "Автоматическое торможение / удержание",
     "Kind": 0,
     "IsHide": false,
     "IsInvestigation": false,
@@ -391,7 +391,7 @@
   },
   {
     "Id": "2559eddd-a7a4-49f4-95f5-cd6ad566006a",
-    "Name": "189 - Постоянное",
+    "Name": "Готовность данных КПП? [189.42]",
     "Kind": 1,
     "ConversionSign": 1,
     "ConversionOrder": 0,
@@ -414,7 +414,7 @@
   },
   {
     "Id": "1855b747-5134-4211-992d-371359c5c760",
-    "Name": "18A - 1 редкое",
+    "Name": "Готовность систем помощи водителю? [18A.7]",
     "Kind": 0,
     "IsHide": false,
     "IsInvestigation": true,
@@ -424,7 +424,7 @@
   },
   {
     "Id": "dfed21e5-1973-4ab5-8bb2-75410865cf90",
-    "Name": "18A - 7",
+    "Name": "Готовность систем помощи водителю? [18A.51]",
     "Kind": 0,
     "IsHide": false,
     "IsInvestigation": true,
@@ -444,7 +444,7 @@
   },
   {
     "Id": "8dbd40d9-e080-47fc-824f-ddcd223588ce",
-    "Name": "Пересечение полосы справа",
+    "Name": "Пересечение полосы слева",
     "Kind": 0,
     "IsHide": false,
     "IsInvestigation": true,
@@ -464,7 +464,7 @@
   },
   {
     "Id": "6d172ef9-7537-4e91-9c14-78174dde4d64",
-    "Name": "19B - 1 частое",
+    "Name": "Событие завершения поездки? [19B.2]",
     "Kind": 0,
     "IsHide": false,
     "IsInvestigation": true,
@@ -507,7 +507,7 @@
   },
   {
     "Id": "2fadca13-7972-47e3-aca7-610d5d2a6fc8",
-    "Name": "400 - 1 редкое",
+    "Name": "Состояние сетевого блока? [400.5]",
     "Kind": 1,
     "ConversionSign": 1,
     "ConversionOrder": 0,
@@ -520,7 +520,7 @@
   },
   {
     "Id": "c1d00f56-9538-417c-add7-407b7499c3a2",
-    "Name": "400 - 2 редкое",
+    "Name": "Режим сетевого обмена? [400.11]",
     "Kind": 1,
     "ConversionSign": 1,
     "ConversionOrder": 0,
@@ -546,7 +546,7 @@
   },
   {
     "Id": "882eecd6-76fc-4623-9ca5-5e8ae6c31343",
-    "Name": "406 - редкое",
+    "Name": "Режим сетевого обмена? [406.0]",
     "Kind": 1,
     "ConversionSign": 1,
     "ConversionOrder": 0,
@@ -572,7 +572,7 @@
   },
   {
     "Id": "70e6c8f2-145a-4c9b-b944-438f3de9040d",
-    "Name": "416 - редкое",
+    "Name": "Режим сетевого обмена? [416.0]",
     "Kind": 1,
     "ConversionSign": 1,
     "ConversionOrder": 0,
@@ -598,7 +598,7 @@
   },
   {
     "Id": "9ff146e3-c79e-4f55-83a4-39fb55bf4b97",
-    "Name": "41E - Редкое",
+    "Name": "Режим сетевого обмена? [41E.0]",
     "Kind": 1,
     "ConversionSign": 1,
     "ConversionOrder": 0,
@@ -611,7 +611,7 @@
   },
   {
     "Id": "e543b4e5-a69c-40e0-9029-caea57ed7286",
-    "Name": "588-7 редкое",
+    "Name": "Неготовность тормозной системы? [588.52]",
     "Kind": 0,
     "IsHide": false,
     "IsInvestigation": true,
@@ -621,7 +621,7 @@
   },
   {
     "Id": "c6162ad6-6344-40f7-95a5-cde00f69b8b7",
-    "Name": "588 - 4 редкое",
+    "Name": "Недоступность данных? (00/FF) [588.24]",
     "Kind": 1,
     "ConversionSign": 1,
     "ConversionOrder": 0,
@@ -647,20 +647,20 @@
   },
   {
     "Id": "7bd3fe3e-71e2-40d7-805d-8aea066aea3d",
-    "Name": "588 - 1 частое",
+    "Name": "Наружная температура",
     "Kind": 1,
     "ConversionSign": 1,
     "ConversionOrder": 0,
     "Unit": "",
     "IsHide": false,
-    "IsInvestigation": true,
+    "IsInvestigation": false,
     "IdKey": "588S",
     "BitFrom": 0,
     "BitTo": 7
   },
   {
     "Id": "a0f2409e-e982-4c7a-a80c-dd5fd702ea39",
-    "Name": "Когда ковыряемся в БК?",
+    "Name": "Изменение настроек сиденья в БК? [088.25]",
     "Kind": 0,
     "IsHide": false,
     "IsInvestigation": true,
@@ -904,7 +904,7 @@
   },
   {
     "Id": "263cfe2a-4aa4-40f4-9158-287c2a65acf7",
-    "Name": "100-1",
+    "Name": "Зажигание включено? [100.0]",
     "Kind": 0,
     "IsHide": false,
     "IsInvestigation": true,
@@ -914,7 +914,7 @@
   },
   {
     "Id": "fc58c6b1-8cdb-44bb-bd2e-de8171a856a2",
-    "Name": "100-1 число",
+    "Name": "Состояние доступа или питания? [100.3]",
     "Kind": 1,
     "ConversionSign": 1,
     "ConversionOrder": 0,
@@ -937,7 +937,7 @@
   },
   {
     "Id": "4caa56d5-f50c-4786-ac0a-f0d2de060718",
-    "Name": "100-3",
+    "Name": "Событие на стоянке [100.20]",
     "Kind": 0,
     "IsHide": false,
     "IsInvestigation": true,
@@ -947,7 +947,7 @@
   },
   {
     "Id": "7a5e06aa-fa27-4fa4-b67a-eba631112d99",
-    "Name": "100-4",
+    "Name": "Этап включения питания? [100.24]",
     "Kind": 1,
     "ConversionSign": 1,
     "ConversionOrder": 0,
@@ -960,7 +960,7 @@
   },
   {
     "Id": "25e407c4-6d58-4edd-8b07-c624a7d2df4d",
-    "Name": "100-6 всегда 1",
+    "Name": "Блокировка селектора (связь с 112.31) [100.45]",
     "Kind": 0,
     "IsHide": false,
     "IsInvestigation": true,
@@ -980,7 +980,7 @@
   },
   {
     "Id": "47f5f25b-b557-4d20-9989-379132edcd27",
-    "Name": "101-1",
+    "Name": "Наружное освещение? (168.24) [101.2]",
     "Kind": 0,
     "IsHide": false,
     "IsInvestigation": true,
@@ -990,7 +990,7 @@
   },
   {
     "Id": "7521c03d-78d2-46d0-8822-0c50e226e952",
-    "Name": "101-1 всегда 1",
+    "Name": "Смена режима день/ночь? (188.1) [101.3]",
     "Kind": 0,
     "IsHide": false,
     "IsInvestigation": true,
@@ -1000,7 +1000,7 @@
   },
   {
     "Id": "5d9704d4-bea5-4c41-8b9b-3599f5ff72b5",
-    "Name": "101-1 частое",
+    "Name": "Переход питания при запуске? [101.5]",
     "Kind": 0,
     "IsHide": false,
     "IsInvestigation": true,
@@ -1010,7 +1010,7 @@
   },
   {
     "Id": "21ab7747-c0ab-424b-a0f5-cc41ffcb4ad1",
-    "Name": "101-7 редкое",
+    "Name": "Инициализация оборудования? [101.48]",
     "Kind": 0,
     "IsHide": false,
     "IsInvestigation": true,
@@ -1020,7 +1020,7 @@
   },
   {
     "Id": "ad209bab-01c3-4359-8df0-f432e395e8b6",
-    "Name": "101-7 редкое2",
+    "Name": "Парные флаги инициализации? [101.50]",
     "Kind": 0,
     "IsHide": false,
     "IsInvestigation": true,
@@ -1030,7 +1030,7 @@
   },
   {
     "Id": "06668506-07dc-40c5-8f16-b2a4c858561d",
-    "Name": "101-7 редкое3",
+    "Name": "Парные флаги инициализации? [101.53]",
     "Kind": 0,
     "IsHide": false,
     "IsInvestigation": true,
@@ -1040,7 +1040,7 @@
   },
   {
     "Id": "cff38c98-d301-4c97-a267-afe152b5834f",
-    "Name": "102-2 редкое",
+    "Name": "Автоматическое освещение? (107.26) [102.9]",
     "Kind": 0,
     "IsHide": false,
     "IsInvestigation": true,
@@ -1060,7 +1060,7 @@
   },
   {
     "Id": "b629be54-07b0-4968-97d1-98383e56748e",
-    "Name": "102-2 редкое2",
+    "Name": "Освещение на стоянке? [102.14]",
     "Kind": 0,
     "IsHide": false,
     "IsInvestigation": true,
@@ -1070,7 +1070,7 @@
   },
   {
     "Id": "fc4f6f4b-1183-407c-b409-5830ca0c8aa4",
-    "Name": "102-3 частое",
+    "Name": "Питание освещения? [102.16]",
     "Kind": 0,
     "IsHide": false,
     "IsInvestigation": true,
@@ -1080,7 +1080,7 @@
   },
   {
     "Id": "b4877a0d-480c-4c6a-a486-1df5ae0229fa",
-    "Name": "102-3 всегда 0",
+    "Name": "Переключение на стоянке и в движении [102.17]",
     "Kind": 0,
     "IsHide": false,
     "IsInvestigation": true,
@@ -1100,7 +1100,7 @@
   },
   {
     "Id": "82648850-5eaf-4db6-a597-20d2c94324a3",
-    "Name": "102-3 редкое",
+    "Name": "Освещение? (связь с 102.9) [102.21]",
     "Kind": 0,
     "IsHide": false,
     "IsInvestigation": true,
@@ -1110,7 +1110,7 @@
   },
   {
     "Id": "5263f14b-0c86-4540-bdad-ce2e86c77b90",
-    "Name": "102-3 частое",
+    "Name": "Освещение? (168.31) [102.22]",
     "Kind": 0,
     "IsHide": false,
     "IsInvestigation": true,
@@ -1120,7 +1120,7 @@
   },
   {
     "Id": "fc107c0f-9eb8-43e6-a9d7-c064ed8768bb",
-    "Name": "102-5 редкое",
+    "Name": "Импульсы преимущественно на стоянке [102.37]",
     "Kind": 0,
     "IsHide": false,
     "IsInvestigation": true,
@@ -1200,7 +1200,7 @@
   },
   {
     "Id": "c310f938-04b3-4cdc-9434-415afc9da161",
-    "Name": "Сильное нажатие на тормоз?",
+    "Name": "Повышенное усилие торможения? [588.51]",
     "Kind": 0,
     "IsHide": true,
     "IsInvestigation": true,
@@ -1230,7 +1230,7 @@
   },
   {
     "Id": "5e28ad80-9da9-4e33-81ee-38d7357fad76",
-    "Name": "Пересечение полосы слева",
+    "Name": "Пересечение полосы справа",
     "Kind": 0,
     "IsHide": false,
     "IsInvestigation": true,
@@ -1250,7 +1250,7 @@
   },
   {
     "Id": "c91c728f-069c-4a0a-bb99-4df3b1d97e26",
-    "Name": "169-2 редкое",
+    "Name": "Импульс центрального замка? [169.11]",
     "Kind": 0,
     "IsHide": false,
     "IsInvestigation": true,
@@ -1260,7 +1260,7 @@
   },
   {
     "Id": "d43f59e1-bab1-42c8-95d8-899049f7ebed",
-    "Name": "18A-7",
+    "Name": "Готовность систем помощи водителю? [18A.48]",
     "Kind": 0,
     "IsHide": false,
     "IsInvestigation": true,
@@ -1323,7 +1323,7 @@
   },
   {
     "Id": "8d9d5623-b808-49f1-b104-33d78d221b17",
-    "Name": "010-1 тоже",
+    "Name": "Команда системы доступа? [010.4]",
     "Kind": 0,
     "IsHide": false,
     "IsInvestigation": false,
@@ -1333,7 +1333,7 @@
   },
   {
     "Id": "a505f4f4-c57e-4ea3-b57b-a18aaf78e17e",
-    "Name": "010-1 частое",
+    "Name": "Команда системы доступа? [010.6]",
     "Kind": 0,
     "IsHide": false,
     "IsInvestigation": true,
@@ -1343,7 +1343,7 @@
   },
   {
     "Id": "ce9aa653-f39e-4f7d-a74c-1178ed92c806",
-    "Name": "010-2 частое",
+    "Name": "Команда системы доступа? [010.14]",
     "Kind": 0,
     "IsHide": false,
     "IsInvestigation": true,
@@ -1360,5 +1360,500 @@
     "IdKey": "010S",
     "BitFrom": 10,
     "BitTo": 10
+  },
+  {
+    "Id": "d96bf3e2-9ae2-4bf1-af95-5365530f7dc5",
+    "Name": "Команда системы доступа? [010.0]",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "010S",
+    "BitFrom": 0,
+    "BitTo": 0
+  },
+  {
+    "Id": "28e8a097-11d8-4b31-83ac-c3cdafcab800",
+    "Name": "Команда системы доступа? [010.7]",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "010S",
+    "BitFrom": 7,
+    "BitTo": 7
+  },
+  {
+    "Id": "e22ced6f-23b4-46dc-8eb9-efde84a8c28e",
+    "Name": "Синхронный сигнал доступа? [010.2]",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "010S",
+    "BitFrom": 2,
+    "BitTo": 2
+  },
+  {
+    "Id": "f5a5dac4-eab5-47c7-aefc-31b0fb422730",
+    "Name": "Синхронный сигнал доступа? [010.3]",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "010S",
+    "BitFrom": 3,
+    "BitTo": 3
+  },
+  {
+    "Id": "37832081-bfef-4baa-a125-59718f506e00",
+    "Name": "Синхронный сигнал доступа? [010.5]",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "010S",
+    "BitFrom": 5,
+    "BitTo": 5
+  },
+  {
+    "Id": "4302e218-af05-4773-bcff-d4eccfd5e40e",
+    "Name": "Синхронный сигнал доступа? [010.12]",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "010S",
+    "BitFrom": 12,
+    "BitTo": 12
+  },
+  {
+    "Id": "589ef667-26b2-45be-b23d-51a1668d60f0",
+    "Name": "Активность на стоянке [101.47]",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "101S",
+    "BitFrom": 47,
+    "BitTo": 47
+  },
+  {
+    "Id": "6e9ccdca-b768-4144-974a-a158ce98e9cf",
+    "Name": "Настройка дворников? [101.61]",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "101S",
+    "BitFrom": 61,
+    "BitTo": 61
+  },
+  {
+    "Id": "ee409d21-fb96-4bda-a03d-f3de436c11dd",
+    "Name": "Автоматический режим дворников? (107.60) [102.20]",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "102S",
+    "BitFrom": 20,
+    "BitTo": 20
+  },
+  {
+    "Id": "fd0426da-58ac-4c70-80f3-2b0ba20fd660",
+    "Name": "Наружное освещение? (168.36) [102.26]",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "102S",
+    "BitFrom": 26,
+    "BitTo": 26
+  },
+  {
+    "Id": "370066f6-444d-4c3a-bd48-8432c276e6c6",
+    "Name": "Цикл передних дворников? [105.36]",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "105S",
+    "BitFrom": 36,
+    "BitTo": 36
+  },
+  {
+    "Id": "b666d2f9-e35e-4d76-a770-03a1425f1e7d",
+    "Name": "Дополнительный режим дворников? [105.37]",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "105S",
+    "BitFrom": 37,
+    "BitTo": 37
+  },
+  {
+    "Id": "cdba0be9-625d-4f2f-876b-24a398c35de3",
+    "Name": "Пробуждение блока? [110.2]",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "110S",
+    "BitFrom": 2,
+    "BitTo": 2
+  },
+  {
+    "Id": "b455cfdb-3146-4b62-81c0-8c812614fe4f",
+    "Name": "Пробуждение блока? [110.5]",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "110S",
+    "BitFrom": 5,
+    "BitTo": 5
+  },
+  {
+    "Id": "1810691d-bd05-4e1b-b0ec-c50d83a0c13d",
+    "Name": "Активность при открытии дверей? [110.4]",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "110S",
+    "BitFrom": 4,
+    "BitTo": 4
+  },
+  {
+    "Id": "9149a0d3-3703-4aca-908e-2997f7916d7f",
+    "Name": "Периодические импульсы на стоянке [110.8]",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "110S",
+    "BitFrom": 8,
+    "BitTo": 8
+  },
+  {
+    "Id": "bd8eab5c-feec-4982-ad19-3140c87e35ed",
+    "Name": "Парные флаги D3 = 90 [110.16]",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "110S",
+    "BitFrom": 16,
+    "BitTo": 16
+  },
+  {
+    "Id": "11465be7-6603-459f-a6cb-9c9851d9c70c",
+    "Name": "Парные флаги D3 = 90 [110.19]",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "110S",
+    "BitFrom": 19,
+    "BitTo": 19
+  },
+  {
+    "Id": "6e421ecf-0a34-4c27-97ca-d0503af7879e",
+    "Name": "Состояние D3 = 01 [110.23]",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "110S",
+    "BitFrom": 23,
+    "BitTo": 23
+  },
+  {
+    "Id": "4f02c1f2-1077-4f8b-8187-d3b92736f343",
+    "Name": "Этап питания блока? [111.0]",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "111S",
+    "BitFrom": 0,
+    "BitTo": 0
+  },
+  {
+    "Id": "883c28c4-d44e-42e0-96f6-49624d68f8c3",
+    "Name": "Этап питания блока? [111.1]",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "111S",
+    "BitFrom": 1,
+    "BitTo": 1
+  },
+  {
+    "Id": "048d8f35-4870-4071-80ec-4af6e034a397",
+    "Name": "Этап питания блока? [111.6]",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "111S",
+    "BitFrom": 6,
+    "BitTo": 6
+  },
+  {
+    "Id": "0aab377e-f070-4a38-b311-e1958ed67d47",
+    "Name": "Ступень зажигания? [112.0]",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "112S",
+    "BitFrom": 0,
+    "BitTo": 0
+  },
+  {
+    "Id": "2f6eb281-7efa-4b18-bb40-edee5b08ce56",
+    "Name": "Ступень зажигания? [112.1]",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "112S",
+    "BitFrom": 1,
+    "BitTo": 1
+  },
+  {
+    "Id": "a852f179-b5f7-44c3-9be3-a05d42bf84dd",
+    "Name": "Сигнал на стоянке [112.4]",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "112S",
+    "BitFrom": 4,
+    "BitTo": 4
+  },
+  {
+    "Id": "e2f35bad-6d9d-414b-aaae-b911031f46e6",
+    "Name": "Сигнал на стоянке [112.7]",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "112S",
+    "BitFrom": 7,
+    "BitTo": 7
+  },
+  {
+    "Id": "df97d56e-d089-44aa-82e2-637d89c30df8",
+    "Name": "Импульсы в режиме ожидания? [112.23]",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "112S",
+    "BitFrom": 23,
+    "BitTo": 23
+  },
+  {
+    "Id": "88bd061b-c30f-48ed-b75b-d7fdea255308",
+    "Name": "Последовательность запуска? [112.27]",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "112S",
+    "BitFrom": 27,
+    "BitTo": 27
+  },
+  {
+    "Id": "169db023-c732-4a4d-94f9-7c041056f4b7",
+    "Name": "Последовательность запуска? [112.28]",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "112S",
+    "BitFrom": 28,
+    "BitTo": 28
+  },
+  {
+    "Id": "c6a8aa40-ceff-4f84-bf70-ffc71d38e0fd",
+    "Name": "Последовательность запуска? [112.29]",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "112S",
+    "BitFrom": 29,
+    "BitTo": 29
+  },
+  {
+    "Id": "2e736cd7-8599-49b7-b01f-1d443446440f",
+    "Name": "Последовательность запуска? [112.30]",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "112S",
+    "BitFrom": 30,
+    "BitTo": 30
+  },
+  {
+    "Id": "b44f5d53-12d2-433b-8c69-a2aec511c49d",
+    "Name": "Состояние питания? [112.32]",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "112S",
+    "BitFrom": 32,
+    "BitTo": 32
+  },
+  {
+    "Id": "ab3a52bd-9368-4d85-ba8a-8f8c48525255",
+    "Name": "Состояние питания? [112.33]",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "112S",
+    "BitFrom": 33,
+    "BitTo": 33
+  },
+  {
+    "Id": "037a7b84-1f9f-4666-b87e-451f11bc70f6",
+    "Name": "Состояние питания? [112.34]",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "112S",
+    "BitFrom": 34,
+    "BitTo": 34
+  },
+  {
+    "Id": "1c2c49b2-a51e-470b-a5e7-0db03ee8d669",
+    "Name": "Этап запуска? [112.37]",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "112S",
+    "BitFrom": 37,
+    "BitTo": 37
+  },
+  {
+    "Id": "9151e71f-c09a-47a7-b9cf-33b96830fce0",
+    "Name": "Этап запуска? [112.38]",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "112S",
+    "BitFrom": 38,
+    "BitTo": 38
+  },
+  {
+    "Id": "6dbb3342-0d38-470d-8b81-9368c6c88cf1",
+    "Name": "Освещение? (102.9 и 102.37) [168.7]",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "168S",
+    "BitFrom": 7,
+    "BitTo": 7
+  },
+  {
+    "Id": "f7623f64-4423-4e39-b3f8-3b3cae6011df",
+    "Name": "Наружное освещение? (101.2) [168.24]",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "168S",
+    "BitFrom": 24,
+    "BitTo": 24
+  },
+  {
+    "Id": "d4207d3e-4e95-452a-ae8f-98b6eecffb92",
+    "Name": "Редкое событие на стоянке [168.29]",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "168S",
+    "BitFrom": 29,
+    "BitTo": 29
+  },
+  {
+    "Id": "87ceab93-ee57-417d-8241-5cfd65baf34f",
+    "Name": "Освещение? (102.22) [168.31]",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "168S",
+    "BitFrom": 31,
+    "BitTo": 31
+  },
+  {
+    "Id": "84487d9d-1c3d-4133-8ef0-ea110471eb0d",
+    "Name": "Дополнительное состояние замков? [168.32]",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "168S",
+    "BitFrom": 32,
+    "BitTo": 32
+  },
+  {
+    "Id": "f4e7de7f-12ac-48fa-bb41-323aa4eff610",
+    "Name": "Наружное освещение? (102.26) [168.36]",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "168S",
+    "BitFrom": 36,
+    "BitTo": 36
+  },
+  {
+    "Id": "e375ee1b-55e8-4378-a42e-0ba8a1f7f06b",
+    "Name": "Разблокировка багажника? [168.45]",
+    "Kind": 0,
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "168S",
+    "BitFrom": 45,
+    "BitTo": 45
+  },
+  {
+    "Id": "899193ea-c4d0-4688-96ba-cc31515fe604",
+    "Name": "Режим питания? [112.8–12]",
+    "Kind": 1,
+    "ConversionSign": 1,
+    "ConversionOrder": 0,
+    "Unit": "",
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "112S",
+    "BitFrom": 8,
+    "BitTo": 12
+  },
+  {
+    "Id": "e231847c-09c0-49e4-acf4-0042fcf32425",
+    "Name": "Инициализация блока? [112.17–22]",
+    "Kind": 1,
+    "ConversionSign": 1,
+    "ConversionOrder": 0,
+    "Unit": "",
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "112S",
+    "BitFrom": 17,
+    "BitTo": 22
+  },
+  {
+    "Id": "93e3fb69-4dec-4976-84a3-16e9d7470bc0",
+    "Name": "Переход питания? [112.25–26]",
+    "Kind": 1,
+    "ConversionSign": 1,
+    "ConversionOrder": 0,
+    "Unit": "",
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "112S",
+    "BitFrom": 25,
+    "BitTo": 26
+  },
+  {
+    "Id": "f768d5f4-11d1-421e-a0e2-8d08efe5d3d5",
+    "Name": "Стадия запуска? [112.40–44]",
+    "Kind": 1,
+    "ConversionSign": 1,
+    "ConversionOrder": 0,
+    "Unit": "",
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "112S",
+    "BitFrom": 40,
+    "BitTo": 44
+  },
+  {
+    "Id": "69d1eb23-aeba-4799-8239-164f506bf98e",
+    "Name": "Синхронное состояние D3 (00/0E)",
+    "Kind": 1,
+    "ConversionSign": 1,
+    "ConversionOrder": 0,
+    "Unit": "",
+    "IsHide": false,
+    "IsInvestigation": true,
+    "IdKey": "169S",
+    "BitFrom": 20,
+    "BitTo": 22
   }
 ]
